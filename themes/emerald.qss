@@ -1,0 +1,11 @@
+
+QWidget { background: #0b1412; color: #e8faf6; font-size: 14px; }
+QGroupBox { border: 1px solid #1b3a36; border-radius: 12px; margin-top: 12px; padding: 12px; }
+QGroupBox::title { left: 12px; padding: 0 6px; color: #a7f3d0; }
+QLineEdit, QSpinBox, QComboBox, QTextEdit { background: #0f1d1a; border: 1px solid #1b3a36; border-radius: 10px; padding: 8px; }
+QPushButton { background: #10b981; color: #06281d; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
+QPushButton:hover { background: #34d399; }
+QTableWidget { background: #0a1714; gridline-color: #163a33; selection-background-color: #11332c; }
+QHeaderView::section { background: #0f1d1a; color: #d1fae5; padding: 8px; border: 0; border-bottom: 1px solid #163a33; }
+QTabBar::tab { background: #0a1714; color: #d1fae5; padding: 10px 16px; border-radius: 12px 12px 0 0; margin-right: 4px; }
+QTabBar::tab:selected { background: #0f1d1a; }

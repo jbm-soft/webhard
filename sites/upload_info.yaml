@@ -1,0 +1,139 @@
+# 사이트별 업로드 정보
+# upload_type:
+#   - web: 웹 기반 업로드 (Selenium으로 처리 가능)
+#   - native_program: 자체 업로드 프로그램 필요 (pywinauto 등으로 윈도우 프로그램 제어 필요)
+#   - hybrid: g_UploadList 주입 방식 (메가파일 등)
+
+# ===== 웹 업로드 사이트 (Web Upload) =====
+
+메가파일:
+  upload_type: hybrid
+  upload_url: "https://www.megafile.co.kr/webhard/write_new.php"
+  my_uploads_url: "https://www.megafile.co.kr/webhard/my_upload.php"
+  method: g_UploadList_injection
+  fields:
+    title: "input[name='title']"
+    keyword: "input[name='keyword']"
+    category: "select[name='category']"
+    subcategory: "select[name='subcategory']"
+    content: "textarea#content"
+    submit: "#btnSave"
+  notes: "g_UploadList에 파일 정보 직접 주입"
+
+스마트파일:
+  upload_type: web
+  upload_url: "https://smartfile.co.kr/upload/uploadForm.php?link_idx="
+  my_uploads_url: "https://smartfile.co.kr/seller/my_upload.php"
+  fields:
+    file_input: "input[type='file']"
+    title: "input[name='title']"
+    category: "select[name='category']"
+    submit: "button[type='submit']"
+  notes: "웹 기반 업로드"
+
+파일조:
+  upload_type: web
+  my_uploads_url: "https://www.filejo.com/main/mypage.php?doc=regist#null"
+  upload_url: "https://upimg.filejo.com/main/editor/upload_new.php"
+  fields:
+    file_input: "input[type='file']"
+    title: "input[name='title']"
+    content: "textarea[name='content']"
+    submit: "button[type='submit']"
+  notes: "웹 기반 업로드"
+
+쉐어박스:
+  upload_type: web
+  my_uploads_url: "https://sharebox.co.kr/mypage/seller.php?todo=seller_up"
+  upload_url: "https://up.sharebox.co.kr/storage/storage.php?todo=upload&link_idx=&section="
+  fields:
+    file_input: "input[type='file']"
+    title: "input[name='title']"
+    category: "select[name='category']"
+    submit: "button[type='submit']"
+  notes: "웹 기반 업로드"
+
+파일썬:
+  upload_type: web
+  my_uploads_url: "https://www.filesun.com/disk/my_upload_list"
+  upload_url: "https://www.filesun.com/disk/1?category=2&mode=write"  # 기본값 (영화 > 한국영화)
+  category_url_mapper: "filesun_category_mapper"  # 카테고리별 URL 매핑 사용
+  fields:
+    file_input: "input[type='file']"
+    title: "input[name='title']"
+    submit: "button[type='submit']"
+  notes: "카테고리마다 업로드 URL이 다름 (disk 번호와 category 번호 조합). get_filesun_upload_url() 함수로 동적 생성"
+
+파일몽:
+  upload_type: web
+  my_uploads_url: "https://filemong.com/seller/"
+  upload_url: "https://filemong.com/contents/popup_upload.html"
+  is_popup: true
+  fields:
+    file_input: "input[type='file']"
+    title: "input[name='title']"
+    content: "textarea[name='content']"
+    submit: "button[type='submit']"
+  notes: "웹 기반 업로드 (팝업)"
+
+파일스타:
+  upload_type: web
+  my_uploads_url: "https://filestar.co.kr/me_seller_contents/clist"
+  upload_url: "https://filestar.co.kr/upload/upload_form?bbsIdx=&selectedCategory=all&req="
+  fields:
+    file_input: "input[type='file']"
+    title: "input[name='title']"
+    category: "select[name='category']"
+    submit: "button[type='submit']"
+  notes: "웹 기반 업로드"
+
+싸다파일:
+  upload_type: web
+  my_uploads_url: "https://ssadafile.com/seller/uploads"
+  is_popup: true
+  notes: "웹 기반 업로드 (업로드 팝업이 뜸)"
+
+예스파일:
+  upload_type: web
+  my_uploads_url: "https://www.yesfile.com/mypage/#tab=20&tab2=1"
+  upload_url: "https://www.yesfile.com/upload/"
+  fields:
+    file_input: "input[type='file']"
+    title: "input[name='title']"
+    submit: "button[type='submit']"
+  notes: "웹 기반 업로드"
+
+# ===== 자체 프로그램 사이트 (Native Program) =====
+
+빅파일:
+  upload_type: native_program
+  program_name: "빅파일 파일올리기 3.3"
+  program_path: null  # 프로그램 경로 (자동 탐색 또는 수동 설정)
+  program_exe: "BigFileUploadAuto.exe"  # 실행 파일 이름
+  trigger_button: "button[onclick*='upload']"
+  notes: "자체 업로드 프로그램 필요 (윈도우 프로그램 제어 - pywinauto). 일반적으로 %LOCALAPPDATA%\\BigFile\\BigFileUploadAuto.exe에 설치됨"
+
+파일시티:
+  upload_type: native_program
+  program_name: "파일시티 Smart Upload"
+  program_path: null  # 자동 탐색 또는 수동 설정
+  program_exe: "FileCitySU.exe"  # 실행 파일 이름
+  trigger_button: "button[onclick*='upload']"
+  notes: "자체 업로드 프로그램 필요 (윈도우 프로그램 제어 - pywinauto). 일반적으로 C:\\Program Files (x86)\\FileCity Smart Upload\\FileCitySU.exe에 설치됨"
+
+미투디스크:
+  upload_type: native_program
+  program_name: "Me2disk Smart Upload"
+  program_path: null  # 자동 탐색 또는 수동 설정
+  program_exe: "Me2diskSU.exe"  # 실행 파일 이름
+  trigger_button: "button[onclick*='upload']"
+  notes: "자체 업로드 프로그램 필요 (윈도우 프로그램 제어 - pywinauto). 일반적으로 C:\\Program Files (x86)\\Me2disk Smart Upload\\Me2diskSU.exe에 설치됨"
+
+파일캐스트:
+  upload_type: native_program
+  program_name: "파일캐스트 Smart Uploader"
+  program_path: "C:\\Program Files (x86)\\FileCast Smart Upload\\FileCastSU.exe"
+  my_uploads_url: "https://filecast.co.kr/www/seller/#!/index"
+  trigger_button: "button[onclick*='upload']"
+  notes: "FileCast Smart Uploader 프로그램 사용 (pywinauto로 제어)"
+

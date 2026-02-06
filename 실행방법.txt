@@ -1,0 +1,69 @@
+# 웹하드 업로더 실행 방법
+
+## 방법 1: Python 모듈로 실행 (권장)
+```
+python -m app
+```
+
+## 방법 2: 배치 파일 실행 (Windows)
+```
+run.bat
+```
+
+## 방법 3: 직접 실행
+```
+python app\__main__.py
+```
+
+## 필수 패키지 설치
+처음 실행 시 필요한 패키지를 설치하세요:
+```
+pip install -r requirements.txt
+```
+
+또는 개별 설치:
+```
+pip install PySide6 selenium webdriver-manager PyYAML
+```
+
+## 실행 후 사용 방법
+
+1. 애플리케이션이 실행되면 GUI 창이 열립니다.
+
+2. **로그인 점검 탭**으로 이동:
+   - 상단 탭에서 "로그인 점검" 선택
+
+3. **로그인 점검 실행**:
+   - 단일 사이트 점검: 사이트 선택 후 "로그인 점검" 버튼 클릭
+   - 전체 사이트 점검: "사이트 전체 점검" 버튼 클릭
+
+4. **헤드리스 모드**:
+   - "헤드리스(빠름)" 체크박스로 브라우저 창 표시 여부 선택
+   - 체크: 브라우저 창 없이 빠르게 실행
+   - 해제: 브라우저 창을 보면서 실행
+
+5. **결과 확인**:
+   - 로그 창에서 진행 상황 확인
+   - 성공 시: ✅ 표시
+   - 실패 시: ⚠️ 표시 및 오류 메시지
+
+6. **로그 파일 확인**:
+   - `logs/login_check_YYYYMMDD.jsonl`: 모든 시도 기록
+   - `logs/login_success_{사이트}_{시간}.png`: 성공 스크린샷
+   - `logs/login_success_methods.json`: 성공 방식 저장
+
+## 문제 해결
+
+### 패키지 설치 오류
+```
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### ChromeDriver 오류
+- 자동으로 다운로드되지만, 인터넷 연결이 필요합니다.
+
+### 실행 오류
+- Python 3.8 이상 필요
+- 가상환경 사용 권장
+

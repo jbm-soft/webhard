@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<title>예스파일</title>
+
+		<link rel="stylesheet" type="text/css" href="/css/font.css"/>
+		<link rel="stylesheet" type="text/css" href="/css/common.css"/>
+		<link rel="stylesheet" type="text/css" href="/css/main.css"/>
+		<link rel="stylesheet" type="text/css" href="/css/contents.css"/>
+		<link rel="stylesheet" type="text/css" href="/css/pop_page.css"/>
+		
+		<script src="/js/jquery-1.11.0.min.js"></script>
+		<script src="/js/jquery.ba-bbq.min.js"></script>
+		<script src="/js/slick.min.js"></script>
+		<script src="/js/jquery.bxslider.js"></script>
+		<script src="/js/ua-parser.min.js"></script>
+		<script src="/js/script_default.js?v=1761282553"></script>
+		<script src="/js/jquery.cookie.js"></script>
+		<script src="/js/moment.js"></script>
+		<script src="/js/login.js?v=1738639753"></script>
+		
+
+	</head>
+	<body>
+		<!-- <script type="text/javascript" charset="utf-8" src=""></script> -->
+
+
+	
+	<!-- //display:none; -->
+		<div id="setup_banner" style="">
+			<a id="#" href="javascript:get_client_url('up');"><img src="/img//contents/board/yes_bnn_upload.jpg" title="업로드 전용 프로그램 설치"></a>
+		</div>
+
+		<input type="hidden" name="exclude_reward" id="exclude_reward" value="">
+
+
+		<div id="upload_form">
+			
+			<form id="mmsvFormWrite" name="mmsvFormWrite" method="post" action="" OnSubmit="return false;" target="mmsvIFrame" >
+				
+				<input type="hidden" name="type" id="type" value="write" />
+
+				<!-- 스샷 추출 -->
+				<input type="hidden" name="pic_w" id="pic_w" value="1" />
+				<input type="hidden" name="pic_h" id="pic_h" value="1" />
+
+				<input type="hidden" name="gif_w" id="gif_w" value="500" />
+				<input type="hidden" name="gif_p" id="gif_p" value="1" />	
+
+				<!--분류 start-->
+				<input type="hidden" name="B_code" id="B_code" value="" />
+				<input type="hidden" name="M_code" id="M_code" value="" />
+				<input type="hidden" name="S_code" id="S_code" value="" />
+				<input type="hidden" name="first_cate" id="first_cate" value="" />
+				
+				<input type="hidden" name="sum_size" id="sum_size" value="" />
+				
+
+				<input type="hidden" name="mmsv_files" id="mmsv_files" value="" />
+				
+				<!-- 요청정보 -->
+				<input type="hidden" name="reqbbs" id="reqbbs" value="" />
+
+				<input type="hidden" name="item_color" id="item_color" value="" />
+				<input type="hidden" name="item_bold" id="item_bold" value="" />
+
+				<!-- <p class="pop_tit">컨텐츠 등록하기</p> -->
+				<p class="pop_tit">컨텐츠 등록하기
+					<span class="pop_cls" onclick="self.close();"></span>
+				</p>
+				<div class="upload_form_con">
+					<table>
+						<colgroup>
+							<col style="width: 100px;">
+							<col style="width: 660px;">
+						</colgroup>
+						<tr class="upload_tit">
+							<th>제목</th>
+							<td class="clearfix">
+								<input name="title" id="chgitem" type="text" placeholder="컨텐츠와 관련없는 특수문자, 이모티콘, 부호의 사용을 제한하며 삭제될 수 있습니다." value="" tabindex="1" 
+					onfocus="this.style.background='#fff url()'"
+					onkeyup="title_strlength();" 
+					style=""/>
+								<div class="btn_grp">
+									<button class="btn_red" onclick="open_item('/html/popup/mypage/item_use.html');">아이템 적용</button>
+									<button class="btn_gray" onclick="window_popup('/html/popup/mypage/copyright.html', '', 800, 960);">저작권 조회</button>
+									<button class="btn_gray" onclick="window_popup('/html/popup/mypage/copy_list.html', '', 800, 922);">제휴 컨텐츠</button>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<th rowspan="2">파일/폴더</th>
+							<td class="file_btn">
+								<ul>
+									<li><button class="btn_gray" id="btnSelectFile">파일찾기</button></li>
+									<li><button class="btn_gray" id="btnSelectFolder">폴더찾기</button></li>
+									<li><span>* 파일이 2개 이상일때 폴더찾기를 통해 등록 가능합니다.</span></li>
+									<!-- <li onclick="window_popup('/html/popup/mypage/keyword_rank.html', '', 810, 850);"><img src="/img/contents/mypage/seller/upload_btn06.jpg" alt="인기검색어TOP100"/></li> -->
+								</ul>
+							</td>
+						</tr>
+						<tr>
+							<td class="up_file_list">
+								<div class="file_top clearfix">
+									<div class="file_name">이름</div>
+									<div class="file_size">크기</div>
+									<!-- <div class="empty_r"></div> -->
+								</div>
+								<div class="file_find">	
+									<div class="tac"><!--파일목록 없을 때-->
+										<p>파일목록이 없습니다.<br/><strong>[파일찾기]</strong> 및 <strong>[폴더찾기]</strong>를 이용해 주세요.</p>
+									</div>
+									
+									<ul>
+
+									</ul>
+									
+									<!-- <ul><!--파일 선택시 li에 on 클래스--> 
+									<!-- 	<li> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_folder01.gif" alt="폴더"/>	 -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- 	<li class="on"> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_disk01.gif" alt="파일""/> -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- 	<li> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_disk01.gif" alt="파일""/> -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- 	<li> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_disk01.gif" alt="파일""/> -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- 	<li> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_disk01.gif" alt="파일""/> -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- 	<li> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_disk01.gif" alt="파일""/> -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- 	<li> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_disk01.gif" alt="파일""/> -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- 	<li> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_disk01.gif" alt="파일""/> -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- 	<li> -->
+									<!-- 		<div class="file_left"> -->
+									<!-- 			<img src="/img/contents/board/icon_disk01.gif" alt="파일"/> -->
+									<!-- 			<span>공식릴 [ 타오르는 여인의 초상 ] 72회 칸 영화제 2관왕 [명작]</span> -->
+									<!-- 		</div> -->
+									<!-- 		<div class="file_right"> -->
+									<!-- 			<span>1.5GB</span> -->
+									<!-- 		</div> -->
+									<!-- 	</li> -->
+									<!-- </ul> -->
+
+								</div>
+
+								<div style="display:none">
+									<select id="mmsv_upload_list" name="mmsv_upload_list" size="6" style="width:200px;" id='mmsv_upload_list' multiple>
+										<option value='#'>첨부될 파일 목록</option>
+									</select>
+									<span id='tot_pnt' class="hidden"></span>
+								</div>
+
+							</td>
+						</tr>
+						<tr>
+							<th>용량/포인트</th>
+							<td class="data_point">
+								<ul>
+																		<li><span id="tot_size">0B</span>/<input type="text" name="set_point" onclick="alert('동메달 등급은 판매금액이 기본포인트로 설정되며, \n변경할 수 없습니다.');this.blur();" readonly/><span class="p">P</span></li>
+																		<li><span class="cmt">* 포인트 변경은 은메달 등급 이상 가능합니다.</span></li>
+								</ul>
+							</td>
+						</tr>
+						<tr>
+							<th>분류</th>
+							<td class="file_kind">
+								<ul>
+									<li>
+										<select id="selectbox_1" onchange="selectBox.choice(this, 'choiceTxt_1');">
+											<option value="">대분류</option>
+										</select>
+									</li>
+									<li>
+										<select id="selectbox_2" onchange="selectBox.choice(this, 'choiceTxt_2');">
+											<option>소분류</option>
+										</select>
+									</li>
+									<li>
+										<input type="checkbox" id="adult_chk" name="adult_chk"/>
+										<img src="/img/contents/mypage/2303_ic_list_adult.png"/>
+										<label for="adult_chk">성인자료</label>
+									</li>
+									<li><span>* 성인자료는 반드시 체크해 주세요.</span></li>
+								</ul>
+							</td>
+						</tr>
+						<tr>
+							<th>GIF 추출</th>
+							<td class="auto_screen">
+								<ul>
+									<!-- <li>
+										<select onchange="$('input[name=gif_w]').val($(this).val());">
+											<option value="500">가로 500</option>
+										</select>
+									</li> -->
+									<li>
+										<select onchange="$('input[name=gif_p]').val($(this).val());">
+											<option value="1">1 장</option>
+											<option value="2">2 장</option>
+											<option value="3">3 장</option>		
+										</select>
+									</li>
+									<li class="gif_btn"><button class="btn_red">GIF 추출</button></li>		
+									<li><span>* 성인분류는 GIF 추출 기능을 지원하지 않습니다.</span></li>
+								</ul>
+
+							</td>
+						</tr>						
+						<tr>
+							<th>스샷추출</th>
+							<td class="auto_screen">
+								<ul>
+									<li>
+										<select onchange="$('input[name=pic_w]').val($(this).val());">
+											<option value="1">가로 1</option>
+											<option value="2">가로 2</option>
+											<option value="3">가로 3</option>
+										</select>
+									</li>
+									<li>
+										<select onchange="$('input[name=pic_h]').val($(this).val());">
+											<option value="1">세로 1</option>
+											<option value="2">세로 2</option>
+											<option value="3">세로 3</option>
+											<option value="4">세로 4</option>
+											<option value="5">세로 5</option>
+											<option value="6">세로 6</option>
+										</select>
+									</li>
+									<li class="cap_btn"><button class="btn_red">스샷추출</button></li>
+									<li onclick="window.open('/html/popup/upload/screen_shot.html','_blank', 'width=550, height=430, right=0, top=0, resizable = yes')"><button class="btn_gray">스크린샷 설정 방법</button></li>
+									<li><span>* 성인분류는 스샷추출기능을 지원하지 않습니다.</span></li>
+								</ul>
+							</td>
+						</tr>
+						<tr>
+							<th>업로드 상태</th>
+							<td>
+								<ul>
+									<li>
+										<input type="checkbox" id="upload_state" name="upload_state"> 
+										<label for="upload_state">게시중지</label>
+										<span class="span">* 게시 중지 상태로 업로드 하려면 체크해 주세요.</span>
+									</li>
+								</ul>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" class="upload_editor">
+								<!--스마트 에디터 인서트 공간-->
+								<textarea id="newContents" name="newContents" style="width:100%;min-width:100%;height:390px;"></textarea>
+							</td>
+						</tr>
+					</table>					
+					<div class="pop_send_btn">
+						<button class="btn_red" id="register">등록하기</button>
+						<button class="btn_gray" onclick="self.close();">취소</button>
+					</div>
+					<div id="textArea_info" onclick="textArea_info_set();">
+						<div>
+							<h5>[제목 등록 안내]</h5>
+							<p>
+								1. 공통사항 : 원제 또는 부제 -내용설명<br/>
+								ex&#41; 모범택시 - 이제훈, 김의성, 표예진<br/><br/>
+								2. 회차별 컨텐츠 : 제목.회차<br/>
+								ex&#41; 모범택시 2.E13.230407.1080p<br/><br/>
+								3. 기타 (휴대기기등) : [ 기종명 ] 제목/회차 - 내용설명<br/>
+								ex&#41; [ipad] 모범택시 2.E13 - 이제훈, 김의성, 표예진
+							</p>
+						</div>
+						<div>
+							<h5>[유의사항]</h5>
+							<p>
+								1. 한국어 제목이 없을 시 영문 제목을 사용<br/>
+								2. 과도한 특수문제 자제
+							</p>
+						</div>
+					</div>
+				</div>
+
+			</form>
+			
+			<iframe id="mmsvIFrame" name="mmsvIFrame" width="0" height="0" src="about:blank" class="hidden"></iframe>
+			
+			<div class="noti_con">
+				<p>아동·청소년이용음란물을 제작·배포·소지한 자는 [아동·청소년의 성보호에 관한 법률] 제11조에 따라 형사처벌을 받을 수 있습니다.</p>
+				<p>불법촬영물등을 게재할 경우 전기통신사업법 제22조의5제1항에 따라 삭제,접속차단 등의 조치가 취해질 수 있으며,</p>
+				<p>관련 법률에 따라 처벌받을 수 있습니다.</p>
+			</div>
+		</div>
+
+	</body>
+</html>
+			<script src="/smarteditor/js/HuskyEZCreator.js?v=1738639753"></script>
+	<script src="/js/upload.js?v=1738639753"></script>
+	<script src="/js/upload_service.js?v=1759395222"></script>
+	<script src="/js/mmsv_netbill_nonax.js?v=1759395008"></script>
+	</body>
+
+<script>
+
+	
+	//파일/폴더 선택
+	var CATE = [],
+	  CATE_CM = [],
+	  pg_mode = "",
+	  GET_code = "",
+	  code_cate2 = "";
+	  //config_board_type = "",
+	  config_board_type = "3",
+	  USER_SELLER = "Y",
+	  board_write_chkcopy = "",
+	  _upcnt_ = "";
+			var ctrl = new mmsv_upload_ctrl({api_service: new upload_service()});
+	function AddImage() {
+		ctrl.addImage();
+	}
+	function DoUpload(param) {
+		ctrl.doUpload(param, function(err, res) {
+			//self.close();
+		});
+	}
+
+	selectBox.view("selectbox_1");
+</script>
+
+	
+</html>

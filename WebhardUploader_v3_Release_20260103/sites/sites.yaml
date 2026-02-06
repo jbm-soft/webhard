@@ -1,0 +1,91 @@
+- key: 메가파일
+  url: "http://www.megafile.co.kr"
+  selectors:
+    username: ["input[name='loginid']", "input.loginid", "input#id", "input[placeholder*='아이디']"]
+    password: ["input[name='passwd']", "input.loginpw", "input#inputPwd", "input[type='password']"]
+    submit: ["input.loginbt[type='image']", "input[type='image'].loginbt", "button[onclick*='login_js']", "input[type='image'][src*='login']"]
+  login_button: ["a[href*='login']", "button.login", ".btn-login", "#layerLoginpop", "[onclick*='login']"]
+- key: 스마트파일
+  url: "http://smartfile.co.kr"
+  selectors:
+    username: ["input#login_m_id", "input[name='m_id']", "input#layer_m_id", "input.login_input_id"]
+    password: ["input#login_m_pw", "input[name='m_pwd']", "input#layer_m_pwd", "input.login_input_pw"]
+    submit: ["input[type='submit'].submit", "input[type='submit']", "button[type='submit']"]
+  login_button: ["a[onclick*='_login_layer_open']", ".btn-login"]
+- key: 빅파일
+  url: "http://www.bigfile.co.kr"
+  selectors:
+    username: ["input#u_id", "input[name='userid']", "input.user_id"]
+    password: ["input#u_pw", "input[name='password']", "input.user_password"]
+    submit: ["a.btn_login[onclick*='loginCheck']", "button[onclick*='loginCheck']", "a[onclick*='loginCheck()']"]
+  login_button: ["a.btn_login", "button.login"]
+- key: 파일시티
+  url: "https://www.filecity.co.kr"
+  selectors:
+    username: ["input#userid", "input[name='userid']", "input.input_login"]
+    password: ["input#userpw", "input[name='userpw']", "input.input_pass"]
+    submit: ["input.btn_go_city[type='image']", "input[type='image']", "button[type='submit']"]
+  login_button: ["a[href*='login']", "button.login"]
+- key: 미투디스크
+  url: "http://me2disk.com"
+  selectors:
+    username: ["input#idinput", "input[name='m_id']", "input.input_login"]
+    password: ["input#pwinput", "input[name='m_pwd']", "input.input_pass"]
+    submit: ["input.btn_login[type='submit']", "input[type='submit']", "button[type='submit']"]
+  login_button: ["a[href*='login']", "button.login"]
+- key: 파일조
+  url: "http://www.filejo.com"
+  selectors:
+    username: ["input[name='mb_id']"]
+    password: ["input[name='mb_pw']"]
+    submit: ["a[onclick*='frmCheck_auth_encrypt']", "img[src*='bt_login']", "button[type='submit']"]
+  login_button: ["a[href*='login']", "button.login"]
+- key: 쉐어박스
+  url: "http://sharebox.co.kr"
+  selectors:
+    username: ["input#user_id", "input[name='user_id']"]
+    password: ["input#user_pw", "input[name='user_pw']"]
+    submit: ["div.pbtn_green[onclick*='login_submit']", "button[type='submit']", "input[type='submit']"]
+  login_button: ["a[href*='login']", "li[onclick*='popup_layer_view']"]
+- key: 파일썬
+  url: "http://www.filesun.com"
+  selectors:
+    username: ["input#user_id", "input[name='user_id']", "input.user_id"]
+    password: ["input[name='password']", "input.password"]
+    submit: ["button[type='submit']", "button[name='button']", "input[type='submit']"]
+  login_button: ["a[href*='login']", "button.login"]
+- key: 파일캐스트
+  url: "https://filecast.co.kr/"
+  selectors:
+    username: ["input#web_user_email", "input[name='user_email']", "input[placeholder*='이메일을 입력하세요']", "input[name='userid']", "input[name='email']", "input[name='user_id']", "input[placeholder*='이메일']", "input[type='email']"]
+    password: ["input#web_user_pw", "input[name='user_pass']", "input[placeholder*='비밀번호를 입력하세요']", "input[name='password']", "input[type='password']", "input[placeholder*='비밀번호']"]
+    submit: ["button.btn_log", "button[type='submit']", "button.btn_login", "input[type='submit']"]
+  login_button: ["div#fcMemberLoginNonOk a.btn_login", "a.btn_login.hand"]
+- key: 파일몽
+  url: "https://filemong.com/"
+  selectors:
+    username: ["input#user_id", "input[name='user_id']", "input[placeholder*='아이디를 입력하세요']", "input[placeholder*='아이디']"]
+    password: ["input#user_pw", "input[name='user_pw']", "input[placeholder*='비밀번호를 입력하세요']", "input[type='password']"]
+    submit: ["button[OnClick*='login_form_check']", "button:contains('파일몽 로그인')", "button:contains('MONG 로그인')", "button.btn-primary"]
+  login_button: ["a[OnClick*='modalLogin']", "a[onclick*='modalLogin']", "button[onclick*='modalLogin']", "a:contains('MONG 로그인')", "button:contains('MONG 로그인')"]
+- key: 파일스타
+  url: "https://filestar.co.kr/"
+  selectors:
+    username: ["input#login_user_email", "input[name='user_email']", "input[placeholder*='아이디(이메일)']"]
+    password: ["input#login_user_pass", "input[name='user_pass']", "input[placeholder*='비밀번호를 입력해 주세요']"]
+    submit: ["button[type='submit'].btn_login", "button.btn_login", "button[type='submit']"]
+  login_button: ["span.btn-disk-login", "span.btn.login"]
+- key: 싸다파일
+  url: "https://ssadafile.com/"
+  selectors:
+    username: ["input[name='userid']", "input[name='user_id']", "input[placeholder*='아이디 입력하세요']", "input[placeholder*='아이디']"]
+    password: ["input[name='password']", "input[name='user_pass']", "input[type='password']", "input[placeholder*='비밀번호를 입력하세요']"]
+    submit: ["button[type='submit']", "button.btn_login", "input[type='submit']"]
+  login_button: ["a#btnlogin"]
+- key: 예스파일
+  url: "https://www.yesfile.com/"
+  selectors:
+    username: ["input#login_userid", "input[name='userid']", "input[placeholder='아이디']"]
+    password: ["input#login_userpw", "input[name='userpw']", "input[placeholder='비밀번호']"]
+    submit: ["button#login_btn", "button.login_btn", "input[type='submit']"]
+  login_button: ["a[href*='login']", "button.login"]

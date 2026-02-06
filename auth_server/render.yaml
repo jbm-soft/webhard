@@ -1,0 +1,14 @@
+# Render 배포 설정 파일
+services:
+  - type: web
+    name: auth-server
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app_render.py
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.0
+
+

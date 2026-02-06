@@ -1,0 +1,17 @@
+chrome:
+  headless: false
+  detach: true
+  incognito: false
+  disable_gpu: true
+  window_size: "1360,900"
+  language: "ko-KR"
+  user_data_dir: null
+timeouts:
+  page_load: 30
+  implicit: 0
+  explicit: 20
+retry:
+  attempts: 2
+  backoff_seconds: 1.2
+logging:
+  level: "INFO"

@@ -1,0 +1,64 @@
+megafile:
+  url: "https://www.megafile.co.kr/index.php"
+  username: "dkfvkrh09"
+  password: "dkfvkrh09"
+
+smartfile:
+  url: "http://smartfile.co.kr"
+  username: "asas5525@naver.com"
+  password: "asas1122!!"
+
+bigfile:
+  url: "http://www.bigfile.co.kr"
+  username: "dhong3737"
+  password: "dhong3737"
+
+filecity:
+  url: "https://www.filecity.co.kr"
+  username: "dhong3737"
+  password: "dhong3737"
+
+me2disk:
+  url: "http://me2disk.com"
+  username: "asas5525"
+  password: "asas5525"
+
+filejo:
+  url: "http://www.filejo.com"
+  username: "dhong3737"
+  password: "aa8426!!"
+
+sharebox:
+  url: "http://sharebox.co.kr"
+  username: "dhong3737"
+  password: "dhong37377"
+
+filesun:
+  url: "http://www.filesun.com"
+  username: "qwqw6636"
+  password: "qwqw1122!!"
+
+filecast:
+  url: "https://filecast.co.kr/"
+  username: "dhong3737@naver.com"
+  password: "dhong37377"
+
+filemong:
+  url: "https://filemong.com/"
+  username: "qwqw6636"
+  password: "qwqw1122!!"
+
+filestar:
+  url: "https://filestar.co.kr/"
+  username: "dhong3737@naver.com"
+  password: "dhong37377"
+
+ssadafile:
+  url: "https://ssadafile.com/"
+  username: "qwe25555"
+  password: "qwe25555"
+
+yesfile:
+  url: "https://www.yesfile.com/"
+  username: "qwe255550"
+  password: "qwe255550"

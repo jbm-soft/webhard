@@ -1,0 +1,64 @@
+
+megafile:
+  frameset: true
+  frame_name: "main"
+  login_form_selector: "form#login_form"
+  login_fields:
+    id: "[name='loginid']"
+    pw: "[name='passwd']"
+  login_submit_selector: "input.loginbt"   # image button
+  onsubmit_fn: "check_loginform"           # JS function
+  write_url: "https://www.megafile.co.kr/webhard/write_new.php"
+  write_form_selector: "form[name='input_form']"
+  selects:
+    category: "#category"
+    subcategory: "#subcategory"
+  title_selector: "input[name='title']"
+  content_textarea_selector: "textarea[name='content']"  # fallback
+  editor_var: "oEditors"                  # Naver SmartEditor
+  known_categories:
+    - {label: "영화", value: "1"}
+    - {label: "드라마", value: "2"}
+    - {label: "예능", value: "3"}
+    - {label: "유틸", value: "6"}
+    - {label: "성인", value: "15"}
+  notes:
+    - "subcategory options are loaded via ajax_subcategoryset.php; must wait after setting #category"
+    - "some elements can be hidden; force show via JS when needed"
+
+# Stubs for others (to be filled as we research each site)
+bigfile:
+  frameset: false
+
+smartfile:
+  frameset: false
+
+filecity:
+  frameset: false
+
+me2disk:
+  frameset: false
+
+filejo:
+  frameset: false
+
+sharebox:
+  frameset: false
+
+filesun:
+  frameset: false
+
+filecast:
+  frameset: false
+
+filemong:
+  frameset: false
+
+filestar:
+  frameset: false
+
+ssadafile:
+  frameset: false
+
+yesfile:
+  frameset: false

@@ -1,0 +1,39 @@
+/* Sunset premium tone for UPLOADFACTORY */
+QMainWindow, QWidget { background: #1a0f0f; color: #FFEDE6; font-family: 'Noto Sans KR','Segoe UI','Apple SD Gothic Neo',sans-serif; font-size: 13px; }
+#TopBar { 
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #2a1413, stop:1 #1e0f11); 
+    border-bottom: 1px solid #4a1f22; 
+    min-height: 70px;
+}
+#TopLogo {
+    background: transparent;
+    border: none;
+}
+#TopTitle { 
+    color:#fecaca; 
+    font-size:24px; 
+    font-weight:700; 
+    padding-left:0px; 
+    margin: 0px;
+}  
+#TopSubtitle { 
+    color:#fda4af; 
+    font-size:12px; 
+    padding-right: 0px;
+}
+QTabWidget::pane { border:0; top:-2px; }
+QTabBar::tab { background: rgba(255,255,255,0.06); color:#ffd6cf; padding:8px 14px; margin:2px; border-radius:14px; }
+QTabBar::tab:selected { background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #fb7185, stop:1 #f59e0b); color:#230b0b; }
+QTabBar::tab:hover { background: rgba(255,255,255,0.10); }
+QGroupBox { background: rgba(255,255,255,0.06); border: 1px solid #4a1f22; border-radius: 16px; margin-top: 16px; }
+QGroupBox::title { subcontrol-origin: margin; left: 12px; top: -6px; padding: 0 8px; color: #fecaca; font-weight:700; }
+QLineEdit, QPlainTextEdit, QTextEdit, QComboBox, QSpinBox, QCheckBox { background: #220f11; border:1px solid #4a1f22; border-radius:12px; padding:8px 10px; color:#ffe7e1; }
+QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QComboBox:focus, QSpinBox:focus { border:1px solid #fb7185; }
+QPushButton { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #fb7185, stop:1 #f59e0b); color: #230b0b; border:none; border-radius:12px; padding:10px 16px; font-weight:800; }
+QTableWidget { background: #1d0f11; gridline-color:#4a1f22; border:1px solid #4a1f22; border-radius:14px; }
+QHeaderView::section { background:#1e1012; color:#ffd6cf; padding:10px; border:0; border-bottom:1px solid #4a1f22; }
+QTableWidget::item:selected { background:#3b1220; }
+QListWidget { background:#1d0f11; border:1px solid #4a1f22; border-radius:12px; }
+QProgressBar { border:1px solid #4a1f22; border-radius:12px; background:#1d0f11; height:16px; }
+QProgressBar::chunk { border-radius:12px; background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #fda4af, stop:1 #f59e0b); }
+QScrollArea { border:0; }

@@ -1,0 +1,1315 @@
+"""
+파일캐스트 Smart Uploader 업로더 어댑터
+pywinauto를 사용하여 "파일캐스트 Smart Uploader" 프로그램을 제어
+미투디스크와 동일한 워크플로우
+"""
+import time
+import logging
+import os
+import sys
+from typing import List, Optional, Dict, Any
+from pathlib import Path
+
+try:
+    from pywinauto import Application, Desktop
+    from pywinauto.findwindows import ElementNotFoundError
+    from pywinauto import keyboard
+    HAS_PYWINAUTO = True
+except ImportError:
+    HAS_PYWINAUTO = False
+
+try:
+    import pyperclip
+    HAS_PYPERCLIP = True
+except ImportError:
+    HAS_PYPERCLIP = False
+
+from app.uploader.base_uploader import BaseUploader, UploadResult, UploadStatus
+
+logger = logging.getLogger(__name__)
+
+
+class FilecastUploader(BaseUploader):
+    """파일캐스트 Smart Uploader 클래스 (미투디스크와 동일한 워크플로우)"""
+    
+    # 컨트롤 경로 (확인된 auto_id 사용)
+    CONTROL_PATHS = {
+        # 메인 윈도우
+        'main_window': '파일캐스트 Smart Uploader',
+        'main_window_auto_id': 'MainWindow',
+        
+        # 로그인 관련 (확인된 auto_id)
+        'login_window': '로그인',
+        'login_frame': 'MainWindow.centralwidget.mainViewPager.loginWindow.siteLoginFrame',
+        'login_id_edit': 'MainWindow.centralwidget.mainViewPager.loginWindow.siteLoginFrame.userIdEdit',
+        'login_pw_edit': 'MainWindow.centralwidget.mainViewPager.loginWindow.siteLoginFrame.userPasswordEdit',
+        'login_button': 'MainWindow.centralwidget.mainViewPager.loginWindow.siteLoginFrame.buttonLogin',
+        'login_site_combo': 'MainWindow.centralwidget.mainViewPager.loginWindow.siteLoginFrame.siteComboBox',
+        
+        # 사이드 메뉴
+        'side_menu': 'MainWindow.centralwidget.mainViewPager.workWindow.sideMenu',
+        'btn_upload_default_setup': 'MainWindow.centralwidget.mainViewPager.workWindow.sideMenu.sideTapButtonUploadDefaultSetup',
+        'btn_content_upload': 'MainWindow.centralwidget.mainViewPager.workWindow.sideMenu.sideTapButtonUpload',
+        
+        # 상단 헤더
+        'header': 'MainWindow.centralwidget.mainViewPager.workWindow.seenHeader',
+        
+        # 좌측 컨텐츠 목록 / 파일 선택
+        'content_list_body': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget.contentListBody',
+        'file_select_btn': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget.contentListBody.fileSelectButton',
+        'folder_select_btn': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget.contentListBody.folderSelectButton',
+        'content_list_view': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget.contentListBody.contentListView',
+        'register_content_btn': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget.contentListBody.registerContentButton',
+        
+        # 우측 컨텐츠 개별 설정
+        'content_set_data_body': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget_2.contentSetDataBody.frameContentSetDataBody',
+        'title_edit': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget_2.contentSetDataBody.frameContentSetDataBody.frameContentInfo.contentTitleEdit',
+        'extract_snapshot_button': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget_2.contentSetDataBody.frameContentSetDataBody.extractSnapshotButton',
+        'save_button': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.uploadView.widget_2.contentSetDataBody.frameContentSetDataBody.saveButton',
+        
+        # 컨텐츠 기본 설정 탭 (확인된 auto_id)
+        'default_setup_view': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.defaultSetupView',
+        'category_and_title_setup_body': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.defaultSetupView.widget.categoryAndTitleSetupBody',
+        'frame_category_and_title_setup': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.defaultSetupView.widget.categoryAndTitleSetupBody.FrameCategoryAndTitleSetup',
+        'default_main_cate_combo': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.defaultSetupView.widget.categoryAndTitleSetupBody.FrameCategoryAndTitleSetup.defaultMainCateComboBox',
+        'default_sub_cate_combo': 'MainWindow.centralwidget.mainViewPager.workWindow.stackBody.defaultSetupView.widget.categoryAndTitleSetupBody.FrameCategoryAndTitleSetup.defaultSubCateComboBox',
+        
+        # 등록 버튼 (register_content_btn 사용)
+    }
+    
+    def __init__(self, config: Dict[str, Any], program_path: Optional[str] = None):
+        """
+        Args:
+            config: 업로드 설정
+            program_path: 파일캐스트 Smart Uploader 프로그램 경로 (None이면 자동 탐색)
+        """
+        super().__init__(config)
+        self.program_path = program_path
+        self.app: Optional[Application] = None
+        self.dlg = None
+        self._main_window = None
+        self._failed_files = []  # 파일 첨부 실패 목록
+        self._uploaded_files = []  # 성공한 파일 목록
+    
+    def _get_main_window(self):
+        """메인 윈도우 반환 (헬퍼 메서드)"""
+        if not self._main_window:
+            if self.app:
+                self._main_window = self.app.window(title_re=".*파일캐스트.*Smart.*Uploader.*")
+        return self._main_window
+    
+    def _connect_or_launch(self) -> bool:
+        """파일캐스트 Smart Uploader 프로그램에 연결하거나 실행 (최대 2~3초)"""
+        start_time = time.time()
+        exact_title = "파일캐스트 Smart Uploader"
+        MAX_TIME = 10.0  # 최대 10초 (프로그램 실행 + 창 찾기)
+        
+        try:
+            # [1] 이미 실행 중인 프로그램 연결 시도
+            try:
+                self.app = Application(backend="uia").connect(title=exact_title, timeout=0.2)
+                self._main_window = self.app.window(title=exact_title)
+                if self._main_window.exists(timeout=0.1):
+                    elapsed = time.time() - start_time
+                    logger.debug("기존 실행 중인 파일캐스트 Smart Uploader에 바로 연결됨")
+                    return True
+            except (ElementNotFoundError, Exception) as e:
+                logger.debug("기존 연결 시도 실패: %s", e)
+                self.app = None
+                self._main_window = None
+            
+            # [2] 프로그램 실행
+            if time.time() - start_time < MAX_TIME - 5.0:
+                if not self.program_path:
+                    from core.program_finder import find_filecast_program
+                    self.program_path = find_filecast_program()
+                
+                if not self.program_path or not Path(self.program_path).exists():
+                    elapsed = time.time() - start_time
+                    logger.error("파일캐스트 Smart Uploader 프로그램을 찾을 수 없습니다")
+                    return False
+                
+                import subprocess
+                try:
+                    subprocess.Popen([self.program_path], shell=False)
+                except OSError as e:
+                    if e.winerror == 740:
+                        subprocess.Popen([self.program_path], shell=True)
+                        time.sleep(3.0)
+                    else:
+                        elapsed = time.time() - start_time
+                        logger.error("프로그램 실행 실패: %s", e)
+                        return False
+                except Exception as e:
+                    elapsed = time.time() - start_time
+                    logger.error("프로그램 실행 중 오류: %s", e)
+                    return False
+                
+                logger.debug("프로그램 실행 완료, 3초 대기 후 창 찾기 시작")
+                time.sleep(3.0)  # 무조건 3초 대기
+            
+            # [3] 창 찾기 (Desktop 먼저 찾고, 찾은 창에 대해 connect)
+            window_found = False
+            try:
+                # Desktop으로 창 먼저 찾기
+                desktop = Desktop(backend="uia")
+                target_window = desktop.window(title_re=".*파일캐스트.*Smart.*Uploader.*")
+                if target_window.exists(timeout=0.5):
+                    win_text = target_window.window_text()
+                    logger.debug("파일캐스트 창 발견 (Desktop)")
+                    
+                    # 찾은 창에 대해 connect
+                    try:
+                        self.app = Application(backend="uia").connect(title=exact_title, timeout=0.5)
+                        self._main_window = self.app.window(title=exact_title)
+                        if self._main_window.exists(timeout=0.2):
+                            elapsed = time.time() - start_time
+                            logger.debug("파일캐스트 Smart Uploader 연결 성공")
+                            window_found = True
+                    except Exception as e:
+                        logger.debug("connect 실패, 재시도: %s", e)
+                        # 재시도 루프
+                        for attempt in range(30):  # 최대 3초
+                            if time.time() - start_time >= MAX_TIME:
+                                break
+                            try:
+                                self.app = Application(backend="uia").connect(title=exact_title, timeout=0.1)
+                                self._main_window = self.app.window(title=exact_title)
+                                if self._main_window.exists(timeout=0.1):
+                                    elapsed = time.time() - start_time
+                                    logger.debug("파일캐스트 Smart Uploader 연결 성공 (재시도 %d)", attempt+1)
+                                    window_found = True
+                                    break
+                            except:
+                                pass
+                            time.sleep(0.1)
+            except:
+                # Desktop 스캔 실패 시 일반 connect 시도
+                for attempt in range(30):  # 최대 3초
+                    if time.time() - start_time >= MAX_TIME:
+                        break
+                    try:
+                        self.app = Application(backend="uia").connect(title=exact_title, timeout=0.1)
+                        self._main_window = self.app.window(title=exact_title)
+                        if self._main_window.exists(timeout=0.1):
+                            elapsed = time.time() - start_time
+                            logger.debug("파일캐스트 Smart Uploader 연결 성공 (시도: %d)", attempt + 1)
+                            window_found = True
+                            break
+                    except (ElementNotFoundError, Exception):
+                        pass
+                    time.sleep(0.1)
+            
+            if window_found:
+                return True
+            
+            elapsed = time.time() - start_time
+            logger.error("프로그램 연결 실패")
+            logger.error("창 제목이 '%s'인지 확인하세요", exact_title)
+            
+            # 디버깅: 현재 실행 중인 창 목록 출력
+            try:
+                desktop = Desktop(backend="uia")
+                all_windows = desktop.windows()
+                logger.error("현재 Desktop에 있는 창 목록: %d개", len(all_windows))
+                for i, win in enumerate(all_windows[:10]):  # 최대 10개만
+                    try:
+                        win_text = win.window_text()
+                        if win_text and ("파일캐스트" in win_text or "Smart" in win_text):
+                            logger.error("%d. %s", i+1, win_text)
+                    except:
+                        pass
+            except Exception as e:
+                logger.debug("창 목록 조회 실패: %s", e)
+            
+            return False
+            
+        except Exception as e:
+            elapsed = time.time() - start_time
+            logger.error("파일캐스트 Smart Uploader 연결 중 오류: %s", e)
+            return False
+    
+    def get_main_window(self, timeout: int = 5) -> bool:
+        """
+        메인 윈도우 찾기
+        
+        Args:
+            timeout: 대기 시간 (초)
+        
+        Returns:
+            bool: 성공 여부
+        """
+        start_time = time.time()
+        exact_title = "파일캐스트 Smart Uploader"
+        MAX_TIME = min(3.0, timeout)  # 최대 3초 또는 timeout 중 작은 값
+        
+        try:
+            # [0] app이 없으면 연결 시도
+            if not self.app:
+                try:
+                    self.app = Application(backend="uia").connect(title=exact_title, timeout=0.2)
+                except:
+                    elapsed = time.time() - start_time
+                    logger.error("app 연결 실패")
+                    return False
+            
+            # [1] 캐시된 _main_window 재사용 (즉시 True 리턴)
+            if self._main_window:
+                try:
+                    if self._main_window.exists(timeout=0.1):
+                        elapsed = time.time() - start_time
+                        logger.debug("메인 윈도우 이미 확보됨 (캐시 재사용)")
+                        return True
+                except:
+                    pass
+                self._main_window = None
+            
+            # [2] 새로 찾는 루프 (시간 제한 내에서만)
+            loop_start = time.time()
+            while time.time() - loop_start < MAX_TIME:
+                try:
+                    if not self._main_window:
+                        # 정확한 title 기반 윈도우 핸들을 우선 시도
+                        try:
+                            self._main_window = self.app.window(title=exact_title)
+                        except:
+                            # Fallback 1: auto_id 기반
+                            try:
+                                self._main_window = self.app.window(auto_id=self.CONTROL_PATHS['main_window_auto_id'])
+                            except:
+                                pass
+                    
+                    if self._main_window and self._main_window.exists(timeout=0.1):
+                        elapsed = time.time() - start_time
+                        logger.debug("메인 윈도우 찾기 성공")
+                        return True
+                except Exception as e:
+                    logger.debug("메인 윈도우 찾기 재시도: %s", e)
+                
+                time.sleep(0.1)
+            
+            # [3] 타임아웃 시 처리
+            elapsed = time.time() - start_time
+            logger.error("메인 윈도우를 %d초 내에 찾을 수 없습니다", MAX_TIME)
+            return False
+            
+        except Exception as e:
+            elapsed = time.time() - start_time
+            logger.error("메인 윈도우 찾기 중 오류: %s", e)
+            return False
+    
+    def goto_content_settings(self) -> bool:
+        """
+        "컨텐츠 기본 설정" 화면 진입
+        
+        Returns:
+            bool: 성공 여부
+        """
+        try:
+            dlg = self._get_main_window()
+            
+            # 메인 창 활성화
+            try:
+                dlg.set_focus()
+                time.sleep(0.2)
+            except:
+                pass
+            
+            # 사이드 메뉴에서 "컨텐츠 기본 설정" 버튼 찾기
+            settings_btn = None
+            
+            # 방법 1: 확인된 auto_id로 찾기
+            try:
+                settings_btn = dlg.child_window(
+                    auto_id=self.CONTROL_PATHS['btn_upload_default_setup'],
+                    control_type="Button"
+                )
+                if settings_btn.exists(timeout=1.0):  # 최적화
+                    settings_btn = settings_btn.wrapper_object()
+                    logger.debug("컨텐츠 기본 설정 버튼 발견 (auto_id)")
+                else:
+                    settings_btn = None
+            except Exception as e:
+                logger.debug("auto_id로 찾기 실패: %s", e)
+                settings_btn = None
+            
+            # 방법 2: title로 찾기
+            if not settings_btn:
+                try:
+                    buttons = dlg.descendants(control_type="Button")
+                    for btn in buttons:
+                        try:
+                            title = btn.window_text()
+                            if "기본 설정" in title or "컨텐츠 기본" in title:
+                                settings_btn = btn
+                                logger.debug("컨텐츠 기본 설정 버튼 발견 (제목): %s", title)
+                                break
+                        except:
+                            continue
+                except Exception as e:
+                    logger.warning("버튼 검색 중 오류: %s", e)
+            
+            if settings_btn:
+                # 버튼이 비활성화되어 있는지 확인 (이미 해당 화면)
+                try:
+                    if not settings_btn.is_enabled():
+                        logger.debug("컨텐츠 기본 설정 버튼이 비활성화됨")
+                        return True
+                except:
+                    pass
+                
+                settings_btn.click_input()
+                time.sleep(0.5)  # 최적화
+                logger.debug("컨텐츠 기본 설정 화면 진입 성공")
+                
+                # 화면 전환 확인 (카테고리 콤보박스가 보이는지 확인)
+                try:
+                    main_combo = dlg.child_window(
+                        auto_id=self.CONTROL_PATHS['default_main_cate_combo'],
+                        control_type="ComboBox"
+                    )
+                    if main_combo.exists(timeout=1.0):
+                        logger.debug("카테고리 ComboBox 확인됨")
+                        return True
+                except:
+                    logger.warning("카테고리 ComboBox 확인 실패 (계속 진행)")
+                
+                return True
+            else:
+                logger.error("❌ 컨텐츠 기본 설정 버튼을 찾을 수 없습니다")
+                return False
+                    
+        except Exception as e:
+            logger.error("컨텐츠 기본 설정 화면 진입 중 오류: %s", e)
+            import traceback
+            logger.error(traceback.format_exc()[:500])
+            return False
+    
+    def set_category_in_settings(self, category: str, subcategory: str) -> bool:
+        """
+        컨텐츠 기본 설정 탭에서 카테고리 설정 (pyperclip 방식 - 표준화)
+        
+        Args:
+            category: 대분류
+            subcategory: 소분류
+        
+        Returns:
+            bool: 성공 여부
+        """
+        if self.is_stopped():
+            logger.warning("⚠️ 중지 요청으로 카테고리 설정 중단")
+            return False
+        
+        if not HAS_PYPERCLIP:
+            logger.error("❌ pyperclip이 설치되지 않았습니다")
+            return False
+        
+        start_time = time.time()
+        try:
+            if not self._main_window:
+                logger.error("❌ 메인 윈도우가 없습니다")
+                return False
+            
+            dlg = self._main_window
+            dlg.set_focus()
+            time.sleep(0.2)
+            
+            # 창 활성화 후 팝업 닫기 (ESC/ENTER)
+            try:
+                import win32api
+                import win32con
+                win32api.keybd_event(0x1B, 0, 0, 0)  # ESC
+                time.sleep(0.05)
+                win32api.keybd_event(0x1B, 0, win32con.KEYEVENTF_KEYUP, 0)
+                time.sleep(0.1)
+                win32api.keybd_event(0x0D, 0, 0, 0)  # ENTER
+                time.sleep(0.05)
+                win32api.keybd_event(0x0D, 0, win32con.KEYEVENTF_KEYUP, 0)
+                time.sleep(0.1)
+            except:
+                try:
+                    dlg.type_keys('{ESC}')
+                    time.sleep(0.1)
+                    dlg.type_keys('{ENTER}')
+                    time.sleep(0.1)
+                except:
+                    pass
+            
+            logger.debug("[파일캐스트] 카테고리 설정: %s > %s", category, subcategory)
+            
+            import pyperclip
+            
+            # 대분류 선택
+            cat1_success = False
+            if category:
+                try:
+                    main_combo = dlg.child_window(
+                        auto_id=self.CONTROL_PATHS['default_main_cate_combo'],
+                        control_type="ComboBox"
+                    )
+                    if main_combo.exists(timeout=1.0):
+                        main_combo = main_combo.wrapper_object()
+                        # 화살표 키로 스크롤하면서 선택
+                        cat1_success = self._select_category_in_combo(main_combo, category, "대분류")
+                        if cat1_success:
+                            time.sleep(0.3)  # 소분류 로딩 대기
+                    else:
+                        logger.warning("대분류 ComboBox를 찾을 수 없습니다")
+                except Exception as e:
+                    logger.error("대분류 설정 중 오류: %s", e)
+            
+            # 소분류 선택 (대분류 선택 후)
+            cat2_success = False
+            if subcategory and cat1_success:
+                try:
+                    time.sleep(0.3)  # 대분류 변경 후 소분류 목록 업데이트 대기
+                    
+                    sub_combo = dlg.child_window(
+                        auto_id=self.CONTROL_PATHS['default_sub_cate_combo'],
+                        control_type="ComboBox"
+                    )
+                    if sub_combo.exists(timeout=1.0):
+                        sub_combo = sub_combo.wrapper_object()
+                        # 화살표 키로 스크롤하면서 선택
+                        cat2_success = self._select_category_in_combo(sub_combo, subcategory, "소분류")
+                    else:
+                        logger.warning("소분류 ComboBox를 찾을 수 없습니다")
+                except Exception as e:
+                    logger.error("소분류 설정 중 오류: %s", e)
+            
+            # 카테고리 설정 후 저장 버튼 클릭 (이미지 인식)
+            if cat1_success:
+                time.sleep(0.5)  # 카테고리 선택 완료 대기
+                logger.debug("카테고리 설정 저장 버튼 클릭 시도")
+                # 사이트별 이미지 우선, 없으면 기본 이미지 사용
+                if not self._click_by_image("castpic1.png", confidence=0.85, timeout=5):
+                    # fallback: citypic1.png 사용 (파일시티와 동일한 경우)
+                    if not self._click_by_image("citypic1.png", confidence=0.85, timeout=3):
+                        logger.warning("⚠️ 카테고리 설정 저장 버튼을 찾을 수 없습니다 (계속 진행)")
+                else:
+                    logger.debug("카테고리 설정 저장 완료")
+                    time.sleep(1.0)  # 저장 처리 대기
+                
+                elapsed = time.time() - start_time
+                logger.debug("카테고리 설정 완료: %s", category)
+                return True
+            else:
+                elapsed = time.time() - start_time
+                logger.error("카테고리 설정 실패")
+                return False
+                
+        except Exception as e:
+            elapsed = time.time() - start_time
+            logger.error("카테고리 설정 중 오류: %s", e)
+            return False
+    
+    def goto_content_upload(self) -> bool:
+        """
+        "컨텐츠 등록" 화면 진입
+        
+        Returns:
+            bool: 성공 여부
+        """
+        try:
+            dlg = self._get_main_window()
+            
+            # 사이드 메뉴에서 "컨텐츠 등록" 버튼 찾기
+            try:
+                upload_btn = dlg.child_window(
+                    auto_id=self.CONTROL_PATHS['btn_content_upload'],
+                    control_type="Button"
+                )
+                
+                if not upload_btn.exists(timeout=1.0):
+                    # 대체 방법: title로 찾기
+                    upload_btn = dlg.child_window(title="컨텐츠 등록", control_type="Button")
+                
+                if upload_btn.exists(timeout=1.0):
+                    upload_btn = upload_btn.wrapper_object()
+                    upload_btn.click_input()
+                    time.sleep(0.3)  # 최적화
+                    logger.debug("컨텐츠 등록 화면 진입 성공")
+                    return True
+                else:
+                    logger.error("컨텐츠 등록 버튼을 찾을 수 없습니다")
+                    return False
+                    
+            except Exception as e:
+                logger.error("컨텐츠 등록 화면 진입 중 오류: %s", e)
+                return False
+                
+        except Exception as e:
+            logger.error("컨텐츠 등록 화면 진입 중 오류: %s", e)
+            return False
+    
+    def add_files_via_dialog(self, file_paths: List[str], use_folder: bool = False) -> bool:
+        """
+        파일/폴더 선택 대화상자를 통해 파일 추가 (pyperclip 사용)
+        
+        Args:
+            file_paths: 파일/폴더 경로 리스트
+            use_folder: True면 폴더 선택 버튼 사용
+        
+        Returns:
+            bool: 성공 여부
+        """
+        if self.is_stopped():
+            logger.warning("⚠️ 중지 요청으로 파일 추가 중단")
+            return False
+        
+        try:
+            dlg = self._get_main_window()
+            dlg.set_focus()
+            time.sleep(0.2)
+            
+            # 파일 선택 버튼 클릭 (이미지 인식 방식)
+            logger.debug("파일 선택 버튼 클릭 시도")
+            # 사이트별 이미지 우선, 없으면 기본 이미지 사용
+            if not self._click_by_image("castpic2.png", confidence=0.85, timeout=5):
+                # fallback: citypic2.png 사용 (파일시티와 동일한 경우)
+                if not self._click_by_image("citypic2.png", confidence=0.85, timeout=3):
+                    logger.error("❌ 파일 선택 버튼(castpic2/citypic2)을 찾을 수 없습니다.")
+                    return False
+            
+            # 여러 파일 순차 처리
+            import os
+            import pyperclip
+            total_files = len(file_paths)
+            logger.debug("총 %d개 파일 추가 시작", total_files)
+            
+            if total_files == 0:
+                logger.error("❌ 파일 경로가 제공되지 않았습니다")
+                return False
+            
+            success_count = 0
+            for file_idx, file_path in enumerate(file_paths, 1):
+                if self.is_stopped():
+                    logger.warning("⚠️ 중지 요청으로 파일 추가 중단")
+                    return False
+                
+                file_path = os.path.abspath(file_path)
+                file_name = os.path.basename(file_path)
+                logger.debug("[%d/%d] 파일 추가 중: %s", file_idx, total_files, file_name)
+                
+                # 첫 번째 파일이 아니면 파일 선택 버튼 다시 클릭
+                if file_idx > 1:
+                    logger.debug("[%d/%d] 다음 파일을 위해 파일 선택 버튼 다시 클릭", file_idx, total_files)
+                    time.sleep(0.2)  # 0.5 -> 0.2로 단축
+                    
+                    # 메인 창 다시 포커스
+                    try:
+                        dlg.set_focus()
+                        time.sleep(0.1)  # 0.3 -> 0.1로 단축
+                    except:
+                        pass
+                    
+                    # 파일 선택 버튼 다시 클릭
+                    if not self._click_by_image("castpic2.png", confidence=0.85, timeout=3):  # timeout 5 -> 3
+                        if not self._click_by_image("citypic2.png", confidence=0.85, timeout=2):  # timeout 3 -> 2
+                            logger.warning("⚠️ 파일 선택 버튼 재클릭 실패, 계속 진행...")
+                    
+                    time.sleep(0.3)  # 0.8 -> 0.3으로 단축
+                
+                # 클립보드에 경로 복사
+                pyperclip.copy(file_path)
+                
+                time.sleep(0.5)  # 1.5 -> 0.5로 단축
+                
+                # Win32 백엔드 사용
+                file_dialog = None
+                desktop = Desktop(backend="win32")
+                
+                # 로그에서 확인된 정확한 제목: '파일을 선택해주세요'
+                target_title = "파일을 선택해주세요"
+                
+                for _ in range(8):  # 10 -> 8로 단축
+                    try:
+                        # class_name="#32770"은 윈도우 대화상자 공통 클래스
+                        file_dialog = desktop.window(title=target_title, class_name="#32770")
+                        if file_dialog.exists():
+                            logger.debug("[파일캐스트] 파일 선택 창 발견 (%d/%d)", file_idx, total_files)
+                            break
+                    except:
+                        pass
+                    time.sleep(0.3)  # 0.5 -> 0.3으로 단축
+                
+                if not file_dialog or not file_dialog.exists():
+                    logger.error("[파일캐스트] '%s' 창을 찾을 수 없습니다 (%d/%d)", target_title, file_idx, total_files)
+                    continue  # 다음 파일로 계속
+                
+                # 경로 입력 및 엔터 (안정적인 단축키 방식)
+                try:
+                    logger.debug("[파일캐스트] 파일 경로 입력 시도 (%d/%d)", file_idx, total_files)
+                    
+                    file_dialog.set_focus()
+                    time.sleep(0.1)  # 0.3 -> 0.1로 단축
+                    
+                    # 파일 이름 입력칸으로 이동 (Alt+N)
+                    file_dialog.type_keys("%n")
+                    time.sleep(0.1)  # 0.2 -> 0.1로 단축
+                    
+                    # 붙여넣기 (Ctrl+V)
+                    file_dialog.type_keys("^v")
+                    time.sleep(0.2)  # 0.5 -> 0.2로 단축
+                    
+                    # 열기 (Enter)
+                    file_dialog.type_keys("{ENTER}")
+                    
+                    logger.debug("[파일캐스트] 파일 경로 입력 완료 (%d/%d)", file_idx, total_files)
+                    success_count += 1
+                    
+                    # 다음 파일 추가 전 대기
+                    if file_idx < total_files:
+                        time.sleep(0.2)  # 0.5 -> 0.2로 단축
+                    
+                except Exception as e:
+                    logger.error("[파일캐스트] 키 입력 중 오류 (%d/%d): %s", file_idx, total_files, e)
+                    continue  # 다음 파일로 계속
+            
+            # 모든 파일 처리 완료
+            if success_count == total_files:
+                logger.debug("[파일캐스트] 모든 파일 추가 완료 (%d/%d)", success_count, total_files)
+                return True
+            elif success_count > 0:
+                logger.warning("[파일캐스트] 일부 파일만 추가됨 (%d/%d)", success_count, total_files)
+                return True  # 일부라도 성공하면 True
+            else:
+                logger.error("[파일캐스트] 모든 파일 추가 실패")
+                return False
+                
+        except Exception as e:
+            logger.error("파일 추가 중 오류: %s", e)
+            import traceback
+            logger.error(traceback.format_exc()[:300])
+            return False
+    
+    def login_with_keyboard(self) -> bool:
+        """AutoID를 사용하여 로그인 (입력칸 직접 찾기)"""
+        if not HAS_PYPERCLIP:
+            logger.error("❌ pyperclip이 설치되지 않았습니다.")
+            return False
+        
+        start_time = time.time()
+        try:
+            if not self._main_window:
+                logger.error("❌ 메인 윈도우가 없습니다")
+                return False
+            
+            # 이미 로그인되어 있는지 확인
+            try:
+                work_window = self._main_window.child_window(
+                    auto_id="MainWindow.centralwidget.mainViewPager.workWindow",
+                    control_type="Group"
+                )
+                if work_window.exists(timeout=0.1):
+                    elapsed = time.time() - start_time
+                    logger.debug("이미 로그인되어 있습니다")
+                    return True
+            except:
+                pass
+            
+            # 계정 정보 로드
+            account = self.config.get('account', {})
+            if not account:
+                logger.error("계정 정보가 없습니다")
+                return False
+            
+            user_id = account.get('id') or account.get('username') or account.get('email', '')
+            password = account.get('password', '')
+            
+            if not user_id or not password:
+                logger.error("계정 정보 불완전")
+                return False
+            
+            logger.debug("AutoID로 로그인 시도")
+            
+            # 메인 창에 포커스
+            self._main_window.set_focus()
+            time.sleep(0.2)
+            
+            # ID 입력칸 찾기 (AutoID 사용)
+            try:
+                id_edit_spec = self._main_window.child_window(
+                    auto_id=self.CONTROL_PATHS['login_id_edit'],
+                    control_type="Edit"
+                )
+                if id_edit_spec.exists(timeout=1.0):
+                    id_edit = id_edit_spec.wrapper_object()
+                    id_edit.click_input()
+                    time.sleep(0.1)
+                    id_edit.type_keys('^a', pause=0.01)  # 전체 선택
+                    time.sleep(0.05)
+                    id_edit.type_keys(user_id, pause=0.01)
+                    logger.debug("ID 입력 완료")
+                else:
+                    logger.warning("ID 입력칸을 찾을 수 없습니다 (AutoID)")
+                    return False
+            except Exception as e:
+                logger.error("ID 입력칸 찾기 실패: %s", e)
+                return False
+            
+            # 비밀번호 입력칸 찾기 (AutoID 사용)
+            try:
+                pw_edit_spec = self._main_window.child_window(
+                    auto_id=self.CONTROL_PATHS['login_pw_edit'],
+                    control_type="Edit"
+                )
+                if pw_edit_spec.exists(timeout=1.0):
+                    pw_edit = pw_edit_spec.wrapper_object()
+                    pw_edit.click_input()
+                    time.sleep(0.1)
+                    pw_edit.type_keys('^a', pause=0.01)  # 전체 선택
+                    time.sleep(0.05)
+                    pw_edit.type_keys(password, pause=0.01)
+                    logger.debug("비밀번호 입력 완료")
+                else:
+                    logger.warning("비밀번호 입력칸을 찾을 수 없습니다 (AutoID)")
+                    return False
+            except Exception as e:
+                logger.error("비밀번호 입력칸 찾기 실패: %s", e)
+                return False
+            
+            # 로그인 버튼 찾기 (AutoID 사용)
+            try:
+                login_btn_spec = self._main_window.child_window(
+                    auto_id=self.CONTROL_PATHS['login_button'],
+                    control_type="Button"
+                )
+                if login_btn_spec.exists(timeout=1.0):
+                    login_btn = login_btn_spec.wrapper_object()
+                    login_btn.click_input()
+                    logger.debug("로그인 버튼 클릭 완료")
+                else:
+                    # 버튼을 찾지 못하면 ENTER 키로 시도
+                    logger.warning("로그인 버튼을 찾을 수 없습니다, ENTER 키로 시도")
+                    keyboard.send_keys("{ENTER}", pause=0.05)
+            except Exception as e:
+                logger.warning("로그인 버튼 찾기 실패, ENTER 키로 시도: %s", e)
+                keyboard.send_keys("{ENTER}", pause=0.05)
+            
+            time.sleep(0.3)
+            
+            # 로그인 성공 확인 (최대 2초)
+            for attempt in range(20):
+                try:
+                    work_window = self._main_window.child_window(
+                        auto_id="MainWindow.centralwidget.mainViewPager.workWindow",
+                        control_type="Group"
+                    )
+                    if work_window.exists(timeout=0.1):
+                        elapsed = time.time() - start_time
+                        logger.debug("로그인 성공")
+                        return True
+                except:
+                    pass
+                time.sleep(0.1)
+            
+            elapsed = time.time() - start_time
+            logger.warning("로그인 확인 실패")
+            return False
+            
+        except Exception as e:
+            elapsed = time.time() - start_time
+            logger.error("로그인 중 오류: %s", e)
+            return False
+    
+    def _handle_login_if_needed(self) -> bool:
+        """로그인 창이 나타나면 로그인 처리 (최적화된 버전)"""
+        try:
+            if not self.app:
+                logger.error("❌ 앱 연결이 없습니다")
+                return False
+            
+            # 이미 로그인되어 있는지 확인
+            try:
+                work_window = self._main_window.child_window(
+                    auto_id="MainWindow.centralwidget.mainViewPager.workWindow",
+                    control_type="Group"
+                )
+                if work_window.exists(timeout=0.1):  # 0.5 -> 0.1로 단축
+                    logger.info("✅ 이미 로그인되어 있습니다 (workWindow 존재)")
+                    return True
+            except:
+                pass
+            
+            # 로그인 창 찾기 (간단하게)
+            login_frame = None
+            try:
+                login_frame = self._main_window.child_window(
+                    auto_id=self.CONTROL_PATHS['login_frame'],
+                    control_type="Custom"
+                )
+                if not login_frame.exists(timeout=0.2):
+                    # 로그인 창이 없으면 이미 로그인된 것으로 판단
+                    logger.debug("로그인 창 없음 (이미 로그인된 것으로 판단)")
+                    return True
+            except:
+                # 로그인 창 찾기 실패해도 바로 로그인 시도
+                pass
+            
+            # 이미 로그인되어 있는지 빠르게 확인
+            try:
+                work_window = self._main_window.child_window(
+                    auto_id="MainWindow.centralwidget.mainViewPager.workWindow",
+                    control_type="Group"
+                )
+                if work_window.exists(timeout=0.05):
+                    logger.info("✅ 이미 로그인되어 있습니다 (workWindow 존재)")
+                    return True
+            except:
+                pass
+            
+            logger.debug("로그인 처리 시작")
+            
+            # 계정 정보 로드
+            account = self.config.get('account', {})
+            if not account:
+                logger.error("계정 정보가 없습니다")
+                return False
+            
+            id_text = account.get('id') or account.get('username') or account.get('email', '')
+            pw_text = account.get('password', '')
+            
+            if not id_text or not pw_text:
+                has_id = "있음" if id_text else "없음"
+                has_pw = "있음" if pw_text else "없음"
+                logger.error("계정 정보 불완전 (ID: %s, PW: %s)", has_id, has_pw)
+                return False
+            
+            logger.debug("로그인 시도")
+            
+            # 로그인 창 활성화 및 포커스
+            try:
+                login_frame.set_focus()
+                time.sleep(0.1)  # 창 활성화 대기
+            except:
+                pass
+            
+            # 간단한 로그인: 아이디 복붙 → 탭 → 비밀번호 복붙 → 엔터
+            if not HAS_PYPERCLIP:
+                logger.error("❌ pyperclip이 설치되지 않았습니다. 'pip install pyperclip'을 실행하세요.")
+                return False
+            
+            try:
+                # 아이디 복붙
+                pyperclip.copy(id_text)
+                time.sleep(0.05)
+                login_frame.type_keys('^a', pause=0.01)  # 전체 선택
+                time.sleep(0.02)
+                login_frame.type_keys('^v', pause=0.01)  # 붙여넣기
+                logger.debug("아이디 입력 완료")
+                time.sleep(0.05)
+                
+                # 탭 키로 비밀번호 필드로 이동
+                login_frame.type_keys('{TAB}', pause=0.01)
+                time.sleep(0.05)
+                
+                # 비밀번호 복붙
+                pyperclip.copy(pw_text)
+                time.sleep(0.05)
+                login_frame.type_keys('^a', pause=0.01)  # 전체 선택
+                time.sleep(0.02)
+                login_frame.type_keys('^v', pause=0.01)  # 붙여넣기
+                logger.debug("비밀번호 입력 완료")
+                time.sleep(0.05)
+                
+                # 엔터 키로 로그인
+                login_frame.type_keys('{ENTER}', pause=0.01)
+                logger.debug("엔터 키로 로그인 시도")
+                
+            except Exception as e:
+                logger.error("키보드 입력 실패: %s", e)
+                import traceback
+                logger.error(traceback.format_exc()[:300])
+                return False
+            
+            # 로그인 성공 확인 (빠른 확인)
+            for attempt in range(15):  # 최대 1.5초 대기 (0.1초 * 15)
+                try:
+                    if not login_frame.exists(timeout=0.05):  # 0.1 -> 0.05로 단축
+                        logger.debug("로그인 성공 (로그인 창 사라짐)")
+                        return True
+                    # workWindow 확인
+                    try:
+                        work_window = self._main_window.child_window(
+                            auto_id="MainWindow.centralwidget.mainViewPager.workWindow",
+                            control_type="Group"
+                        )
+                        if work_window.exists(timeout=0.05):  # 0.1 -> 0.05로 단축
+                            logger.debug("로그인 성공 (workWindow 존재)")
+                            return True
+                    except:
+                        pass
+                except:
+                    logger.debug("로그인 성공 (예외 발생 - 창 사라짐으로 간주)")
+                    return True
+                time.sleep(0.1)
+            
+            logger.warning("⚠️ 로그인 창이 여전히 표시됨 (로그인 실패 가능성)")
+            return False
+                
+        except Exception as e:
+            logger.error("로그인 처리 중 오류: %s", e)
+            import traceback
+            logger.error(traceback.format_exc())
+            return False
+    
+    def prepare_upload(self) -> bool:
+        """
+        업로드 준비 (통일된 워크플로우)
+        
+        동작 순서:
+        1. 프로그램 연결 또는 실행
+        2. 메인 윈도우 찾기
+        3. 로그인
+        4. 컨텐츠 기본 설정 탭으로 이동
+        5. 카테고리 설정 (category가 있으면 필수)
+        6. 컨텐츠 등록 탭으로 이동
+        
+        예외 처리:
+        - 각 단계 실패 시 즉시 False 반환
+        - 카테고리 설정은 category가 있을 때만 필수
+        """
+        if not HAS_PYWINAUTO:
+            logger.error("pywinauto가 설치되지 않았습니다")
+            return False
+        
+        # 1. 프로그램 연결 및 메인창 찾기
+        if not self._connect_or_launch():
+            logger.error("❌ 프로그램 연결 실패")
+            return False
+        
+        if not self.get_main_window():
+            logger.error("❌ 메인 윈도우 찾기 실패")
+            return False
+        
+        # 2. 로그인
+        if not self.login_with_keyboard():
+            logger.error("❌ 로그인 실패")
+            return False
+        
+        # 3. 컨텐츠 기본 설정 탭으로 이동
+        if not self.goto_content_settings():
+            logger.error("❌ 컨텐츠 기본 설정 탭 진입 실패")
+            return False
+        
+        # 4. 카테고리 설정 (category가 있으면 필수)
+        category = self.config.get('category', '')
+        subcategory = self.config.get('subcategory', '')
+        if category:
+            logger.debug("[파일캐스트] 카테고리 설정 시도: %s, %s", category, subcategory)
+            if not self.set_category_in_settings(category, subcategory):
+                logger.error("❌ 카테고리 설정 실패")
+                return False
+            logger.debug("[파일캐스트] 카테고리 설정 완료")
+        else:
+            logger.warning("⚠️ [파일캐스트] 카테고리가 설정되지 않았습니다. '웹하드 목록' 탭에서 카테고리를 설정해주세요.")
+        
+        # 5. 컨텐츠 등록 탭으로 이동
+        if not self.goto_content_upload():
+            logger.error("❌ 컨텐츠 등록 탭 진입 실패")
+            return False
+        
+        return True
+    
+    def click_extract_snapshot(self) -> bool:
+        """
+        추출하기 버튼 클릭 (BaseUploader 공통 헬퍼 사용)
+        
+        Returns:
+            bool: 성공 여부
+        """
+        try:
+            dlg = self._get_main_window()
+            if not dlg:
+                logger.error("❌ 메인 윈도우를 찾을 수 없습니다")
+                return False
+            
+            dlg.set_focus()
+            time.sleep(0.2)
+            
+            # 방법 1: auto_id로 찾기
+            extract_btn = None
+            if self.CONTROL_PATHS.get('extract_snapshot_button'):
+                try:
+                    extract_btn_spec = dlg.child_window(
+                        auto_id=self.CONTROL_PATHS['extract_snapshot_button'],
+                        control_type="Button"
+                    )
+                    if extract_btn_spec.exists(timeout=2):
+                        extract_btn = extract_btn_spec.wrapper_object()
+                        logger.debug("추출하기 버튼 발견 (auto_id)")
+                except Exception as e:
+                    logger.debug("auto_id로 추출하기 버튼 찾기 실패: %s", e)
+            
+            # 방법 2: 텍스트 기반 fallback
+            if not extract_btn:
+                extract_btn = self._click_button_by_text(
+                    dlg,
+                    button_texts=["추출", "이미지 추출", "추출하기"],
+                    exclude_texts=["저장", "변경"]
+                )
+                if extract_btn:
+                    logger.debug("추출하기 버튼 발견 (텍스트 기반)")
+            
+            if extract_btn:
+                try:
+                    extract_btn.wait("exists enabled visible", timeout=2)
+                    extract_btn.click_input()
+                    time.sleep(0.5)
+                    logger.debug("추출하기 버튼 클릭 완료")
+                    return True
+                except Exception as e:
+                    logger.error("추출하기 버튼 클릭 실패: %s", e)
+                    return False
+            else:
+                logger.error("❌ 추출하기 버튼을 찾을 수 없습니다")
+                return False
+        except Exception as e:
+            logger.error("추출하기 버튼 클릭 중 오류: %s", e)
+            import traceback
+            logger.error(traceback.format_exc()[:300])
+            return False
+    
+    def click_save_changes(self) -> bool:
+        """
+        변경사항 저장 버튼 클릭 (BaseUploader 공통 헬퍼 사용)
+        
+        Returns:
+            bool: 성공 여부
+        """
+        try:
+            dlg = self._get_main_window()
+            dlg.set_focus()
+            time.sleep(0.2)
+            return self._click_save_button(dlg)
+        except Exception as e:
+            logger.error("변경사항 저장 버튼 클릭 중 오류: %s", e)
+            return False
+    
+    def execute_upload(self) -> bool:
+        """
+        업로드 실행 (통일된 워크플로우)
+        
+        동작 순서:
+        1. 파일 리스트 순회
+        2. 각 파일에 대해:
+           - 파일 업로드 버튼 클릭
+           - 파일 대화상자에 경로 입력 (Alt+N → Ctrl+V → Enter)
+           - 제목 입력 (config['title'] 또는 파일명에서 생성)
+           - 이미지 추출 버튼 클릭
+           - 변경사항 저장 버튼 클릭
+        3. 모든 파일 처리 후 컨텐츠 등록 버튼 클릭
+        
+        파일 첨부 실패 처리 전략: B안
+        - 한 파일 첨부 실패해도 나머지 파일은 계속 처리
+        - 실패한 파일은 self._failed_files에 기록
+        - 최종적으로 check_result()에서 uploaded_files/failed_files로 구분하여 반환
+        """
+        if self.is_stopped():
+            logger.warning("⚠️ 중지 요청으로 업로드 실행 중단")
+            return False
+        
+        # 실패한 파일 목록 초기화
+        self._failed_files = []
+        self._uploaded_files = []
+        
+        try:
+            files = self.config.get('files', [])
+            if not files:
+                logger.error("❌ 업로드할 파일이 없습니다")
+                return False
+            
+            dlg = self._get_main_window()
+            if not dlg:
+                logger.error("❌ 메인 윈도우를 찾을 수 없습니다")
+                return False
+            
+            # 포커스 설정 후 ESC, 엔터 입력하여 초기화
+            dlg.set_focus()
+            time.sleep(0.2)
+            try:
+                dlg.type_keys("{ESC}")
+                time.sleep(0.1)
+                dlg.type_keys("{ENTER}")
+                time.sleep(0.1)
+                logger.debug("포커스 설정 및 초기화 완료")
+            except:
+                pass
+            
+            # 각 파일마다 반복 처리
+            for idx, file_path in enumerate(files):
+                logger.debug("파일 %d/%d 처리 시작", idx + 1, len(files))
+                
+                # 1. 파일 첨부 버튼 클릭 → 대화상자에 경로 입력 → Enter
+                use_folder = Path(file_path).is_dir()
+                try:
+                    if not self.add_files_via_dialog([file_path], use_folder=use_folder):
+                        logger.error("파일 %d 첨부 실패", idx + 1)
+                        self._failed_files.append(str(file_path))
+                        continue  # 다음 파일로 계속 진행
+                except Exception as e:
+                    logger.error("파일 %d 첨부 중 예외 발생: %s", idx + 1, e)
+                    self._failed_files.append(str(file_path))
+                    continue  # 다음 파일로 계속 진행
+                
+                time.sleep(1.5)  # 파일 첨부 완료 대기
+                
+                # 2. 제목 입력
+                title = self.config.get('title', '')
+                if not title or not title.strip():
+                    from app.tabs.upload_test_tab import generate_title_from_filename
+                    title = generate_title_from_filename(file_path, min_length=10)
+                
+                try:
+                    title_edit = dlg.child_window(
+                        auto_id=self.CONTROL_PATHS['title_edit'],
+                        control_type="Edit"
+                    )
+                    if title_edit.exists(timeout=2):
+                        title_edit = title_edit.wrapper_object()
+                        if HAS_PYPERCLIP:
+                            import pyperclip
+                            pyperclip.copy(title)
+                            time.sleep(0.1)
+                            title_edit.set_focus()
+                            time.sleep(0.1)
+                            title_edit.type_keys('^a', pause=0.01)
+                            time.sleep(0.05)
+                            title_edit.type_keys('^v', pause=0.01)
+                            logger.debug("제목 입력 완료 (파일 %d)", idx + 1)
+                        else:
+                            title_edit.set_edit_text(title)
+                            logger.debug("제목 입력 완료 (파일 %d)", idx + 1)
+                except Exception as e:
+                    logger.warning("제목 입력 실패 (파일 %d): %s", idx + 1, e)
+                
+                time.sleep(0.5)
+                
+                # 3. 스냅샷 업로드 (이미지 서치 워크플로우 사용)
+                snapshot_path = self.config.get('snapshot_path')
+                # 스냅샷 경로가 없으면 동영상 파일명과 같은 jpg 찾기
+                if not snapshot_path:
+                    snapshot_path = str(Path(file_path).with_suffix('.jpg'))
+                
+                # pic1 -> pic2 -> 파일선택 -> pic3 실행
+                if snapshot_path and os.path.exists(snapshot_path):
+                    if not self._upload_snapshot_workflow(snapshot_path):
+                        logger.warning("파일 %d 스냅샷 업로드 실패", idx + 1)
+                    time.sleep(0.5)
+                
+                # 4. 추가 이미지 업로드 (images 리스트)
+                images = self.config.get('images', [])
+                if images:
+                    logger.debug("파일 %d 추가 이미지 %d개 업로드 시작", idx + 1, len(images))
+                    for img_idx, img_path in enumerate(images):
+                        if os.path.exists(img_path):
+                            if not self._upload_snapshot_workflow(img_path):
+                                logger.warning("파일 %d 추가 이미지 %d 업로드 실패", idx + 1, img_idx + 1)
+                            time.sleep(0.5)
+                        else:
+                            logger.warning("파일 %d 추가 이미지 %d 파일 없음", idx + 1, img_idx + 1)
+                
+                time.sleep(0.5)
+                
+                # 4. 변경사항 저장 (pic4.png 클릭)
+                logger.debug("파일 %d 변경사항 저장 시도", idx + 1)
+                if not self._click_by_image("pic4.png", confidence=0.85):
+                    logger.error("파일 %d '변경 사항 저장' 버튼을 찾을 수 없습니다", idx + 1)
+                    self._failed_files.append(str(file_path))
+                    continue  # 실패 시 다음 파일로
+                
+                time.sleep(1.0)  # 저장 처리 대기
+                
+                # 성공 처리
+                self._uploaded_files.append(str(file_path))
+                logger.debug("파일 %d 처리 완료", idx + 1)
+                
+                # 파일 간 간격 적용 (마지막 파일이 아니면)
+                if idx < len(files) - 1:
+                    from app.core.site_config import load_config
+                    config = load_config()
+                    settings_b = config.get('settings_b', {})
+                    gap_per_file = settings_b.get('gap_per_file', 10)  # 기본값 10초
+                    logger.debug("파일 간 간격 %.1f초 대기 중", gap_per_file)
+                    time.sleep(gap_per_file)
+            
+            # 모든 파일 처리 후 최종 제출
+            logger.info("[EVT] [파일캐스트] 최종 업로드 제출 시작")
+            time.sleep(1.0)
+            
+            # 컨텐츠 등록 버튼 클릭 (BaseUploader 공통 헬퍼 사용)
+            if not self._click_register_button(dlg, self.CONTROL_PATHS):
+                logger.error("❌ 최종 업로드 제출 실패")
+                return False
+            
+            # 실제 업로드 완료 기록 (submit_content 성공 시)
+            try:
+                from app.core.upload_history import add_upload_record
+                title = self.config.get('title', '')
+                if not title:
+                    from app.tabs.upload_test_tab import generate_title_from_filename
+                    if files:
+                        title = generate_title_from_filename(files[0], min_length=10)
+                add_upload_record(
+                    site_key="파일캐스트",
+                    title=title,
+                    files=files
+                )
+                logger.info("✅ 업로드 완료 기록 저장됨")
+            except Exception as e:
+                logger.warning("업로드 기록 저장 실패: %s", e)
+            
+            logger.info("[EVT] [파일캐스트] 업로드 제출 완료")
+            
+            # 제출 완료 후 약간의 딜레이를 주고 앱 종료
+            try:
+                time.sleep(2)  # 2초 대기
+                logger.debug("앱 종료 중")
+                if self.app:
+                    self.app.kill()
+                    logger.debug("앱 종료 완료")
+            except Exception as e:
+                logger.warning("앱 종료 실패: %s", e)
+            
+            return True
+            
+        except Exception as e:
+            logger.error("업로드 실행 중 오류: %s", e)
+            import traceback
+            logger.error(traceback.format_exc()[:500])
+            return False
+    
+    def check_result(self, timeout: int = 10) -> UploadResult:
+        """
+        업로드 결과 확인 (BaseUploader 공통 헬퍼 사용)
+        
+        동작 순서:
+        1. content_list_view에서 업로드 상태 확인
+        2. "완료", "실패", "진행" 등의 키워드로 상태 파싱
+        3. 모든 항목이 완료되면 COMPLETED 반환
+        4. 일부 실패가 있으면 FAILED 반환 (uploaded_files/failed_files 구분)
+        5. 타임아웃 시 FAILED 반환
+        """
+        try:
+            dlg = self._get_main_window()
+            return self._wait_for_upload_complete(dlg, self.CONTROL_PATHS, timeout)
+        except Exception as e:
+            logger.error("업로드 결과 확인 중 오류: %s", e)
+            # execute_upload에서 기록한 실패 파일 정보 활용
+            uploaded = getattr(self, '_uploaded_files', [])
+            failed = getattr(self, '_failed_files', [])
+            
+            if failed:
+                return UploadResult(
+                    status=UploadStatus.FAILED,
+                    message=f"업로드 결과 확인 중 오류: {str(e)}",
+                    uploaded_files=uploaded,
+                    failed_files=failed
+                )
+            else:
+                return UploadResult(
+                    status=UploadStatus.COMPLETED,
+                    message="업로드 등록 완료",
+                    uploaded_files=uploaded or self.config.get('files', [])
+                )

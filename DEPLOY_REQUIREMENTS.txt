@@ -1,0 +1,32 @@
+# Webhard Uploader v3 - 배포용 의존성 패키지
+# 설치 방법: pip install -r DEPLOY_REQUIREMENTS.txt
+
+# GUI 프레임워크
+PySide6>=6.6.0
+
+# 웹 자동화
+selenium>=4.21.0
+webdriver-manager>=4.0.2
+
+# 설정 파일 처리
+PyYAML>=6.0.1
+
+# 이미지 처리
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Windows GUI 자동화
+pywinauto>=0.6.8
+pywin32>=306; sys_platform == 'win32'
+
+# 시스템 유틸리티
+psutil>=5.9.0
+requests>=2.31.0
+
+# 클립보드 및 자동화 (선택적)
+pyautogui>=0.9.54
+pyperclip>=1.8.2
+
+# 추가 유틸리티
+numpy>=1.24.0; python_version >= '3.8'
+

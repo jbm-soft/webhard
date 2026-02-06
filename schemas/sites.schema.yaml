@@ -1,0 +1,42 @@
+type: array
+items:
+  type: object
+  required: [key, name, url]
+  properties:
+    key: { type: string }
+    name: { type: string }  # Korean display name
+    url:  { type: string }
+    selectors:
+      type: object
+      properties:
+        login_link: { type: [string, array] }
+        username:   { type: [string, array] }
+        password:   { type: [string, array] }
+        submit:     { type: [string, array] }
+        upload_link:{ type: [string, array] }
+    verify:
+      type: object
+      properties:
+        success: { type: [string, array] }
+        failure: { type: [string, array] }
+    upload:
+      type: object
+      properties:
+        title: { type: string }
+        content: { type: string }
+        file: { type: string }
+        image: { type: string }
+        category_main: { type: string }
+        category_sub: { type: string }
+        adult_flag: { type: string }
+        submit: { type: string }
+    throttle:
+      type: object
+      properties:
+        per_file_gap_sec: { type: integer }
+        per_site_gap_sec: { type: integer }
+        retry:
+          type: object
+          properties:
+            max: { type: integer }
+            gap_sec: { type: integer }

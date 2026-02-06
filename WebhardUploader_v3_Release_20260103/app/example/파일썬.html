@@ -1,0 +1,2138 @@
+    <script type="text/javascript" src="https://www.filesun.com/lib/js/mmsv/websock.js?v=20251121_1730"></script>
+    <script type="text/javascript" src="https://www.filesun.com/lib/js/mmsv/socket.io.slim.js?v=20251121_1730"></script>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-NXZ258ZP');</script>
+    <!-- End Google Tag Manager -->
+     
+    <meta charset="utf-8" />
+    <title>파일썬</title>
+    <meta name="robots" content="index" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="X-UA-Compatible" content="requiresActiveX=true" />
+    <meta name="author" content="filesun" />
+    <meta name="naver-site-verification" content="9f6cec98cdbbc9ecab151c5aa18b90624bf720e6" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="google-site-verification" content="SJLgFmMRhU7Gifjb14YO7gsVVxRGcpISB1krw760CGg" />
+    <link rel="canonical" href="https://www.filesun.com" />
+    <meta property="og:url" content="https://www.filesun.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="파일썬" />
+    <meta property="og:image" content="https://img.filesun.com/common/diskboard/welcomBanner.png" />
+    <meta property="og:description" content="영화, 드라마, 동영상, 게임, 애니, 유틸, 만화, 도서, 웹툰 다운로드" />
+    <meta property="og:site_name" content="파일썬" />
+    <link rel="shortcut icon" href="https://www.filesun.com/favicon.ico" />
+    <link rel="icon" href="https://www.filesun.com/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon-precomposed" href="https://img.filesun.com/favicon/x256.png" type="image/x-icon" />
+    <meta name="google-site-verification" content="ososiVLbRNSqx8AGdg0hEXQhpMtmoiyViq87mu1T41k" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://www.filesun.com/lib/css/common/swiper.css?v=20251121_1730">
+    <script src="https://www.filesun.com/common/lib/js/swiper.js?v=20251121_1730"></script>
+    <link rel="stylesheet" type="text/css" href="https://www.filesun.com/lib/css/common/default.css?v=20251121_1730" />
+    <link rel="stylesheet" type="text/css" href="https://www.filesun.com/lib/css/common/common.css?v=20251121_1730" />
+    <link rel="stylesheet" type="text/css" href="https://www.filesun.com/lib/css/common/responsive.css?v=20251121_1730" />
+    <script type="text/javascript" src="https://www.filesun.com/common/lib/js/jquery/jquery-1.12.4.min.js"></script>
+    <script type="text/javascript" src="https://www.filesun.com/common/lib/js/common.js?v=20251121_1730"></script>
+    <script type="text/javascript">var MEMBER_FLAG = true; var REAL_MEMBER_FLAG = true;</script>
+    <script type="text/javascript" src="https://www.filesun.com/common/lib/js/media.js?v=20251121_1730"></script>
+    <script type="text/javascript" src="https://www.filesun.com/lib/js/diskboard/common_multi.js?v=20251121_1730"></script>
+    <script type="text/javascript" src="https://www.filesun.com/lib/js/diskboard/player.js?v=20251121_1730"></script>
+    <script type="text/javascript" src="https://www.filesun.com/lib/js/pay/common.js?v=20251121_1730"></script>
+    <script type="text/javascript" src="https://www.filesun.com/common/uploader/lib/js/common_multi.js?v=20251121_1730"></script>
+    <script type="text/javascript" src="https://www.filesun.com/common/lib/js/layer.js?v=20251121_1730"></script>
+    <script type="text/javascript" src="https://www.filesun.com/lib/js/mmsv/app.js?v=20251121_1730"></script>
+    <script type="text/javascript" src="https://www.filesun.com/lib/js/mmsv/chrome_common.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://www.filesun.com/lib/css/diskboard/common.css?v=20251121_1730" />
+    <link rel="stylesheet" type="text/css" href="https://www.filesun.com/lib/css/event/style.css?v=20251121_1730" />
+    <link rel="stylesheet" type="text/css" href="https://www.filesun.com/lib/css/mmsv/common.css?v=20251121_1730" />
+    <meta name="wot-verification" content="906dd2af75c25ad6ec91" />
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "파일썬",
+    "url": "https://www.filesun.com",
+    "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.filesunmarket&hl=ko",
+        "https://m.filesun.com",
+        "https://twitter.com/filesun_com"
+    ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "ItemList",
+        "itemListElement": [{"@type":"ListItem","name":"어쩔수가없다","image":"https:\/\/upload.filesun.com\/theme\/2025\/11\/20\/0101_3809_1763598390.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=573967","position":1},{"@type":"ListItem","name":"보스","image":"https:\/\/upload.filesun.com\/theme\/2025\/11\/13\/0101_3979_1762995392.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=573467","position":2},{"@type":"ListItem","name":"얼굴","image":"https:\/\/upload.filesun.com\/theme\/2025\/10\/27\/0101_5123_1761528776.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=571729","position":3},{"@type":"ListItem","name":"살인자 리포트","image":"https:\/\/upload.filesun.com\/theme\/2025\/10\/17\/0101_6071_1760662568.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=570919","position":4},{"@type":"ListItem","name":"전지적 독자 시점","image":"https:\/\/upload.filesun.com\/theme\/2025\/10\/01\/0101_7977_1759283180.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=569876","position":5},{"@type":"ListItem","name":"좀비딸","image":"https:\/\/upload.filesun.com\/theme\/2025\/09\/25\/0101_1574_1758766219.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=569444","position":6},{"@type":"ListItem","name":"악마가 이사왔다","image":"https:\/\/upload.filesun.com\/theme\/2025\/09\/17\/0101_9729_1758071773.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=568928","position":7},{"@type":"ListItem","name":"커미션","image":"https:\/\/upload.filesun.com\/theme\/2025\/08\/21\/0101_9320_1755752720.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=565391","position":8},{"@type":"ListItem","name":"노이즈","image":"https:\/\/upload.filesun.com\/theme\/2025\/08\/14\/0101_8814_1755133364.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=566401","position":9},{"@type":"ListItem","name":"신명","image":"https:\/\/upload.filesun.com\/theme\/2025\/07\/22\/0101_7797_1753146566.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=564715","position":10},{"@type":"ListItem","name":"하이파이브","image":"https:\/\/upload.filesun.com\/theme\/2025\/07\/11\/0101_8038_1752213653.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=564057","position":11},{"@type":"ListItem","name":"소주전쟁","image":"https:\/\/upload.filesun.com\/theme\/2025\/07\/03\/0101_8334_1751504693.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=563313","position":12},{"@type":"ListItem","name":"야당","image":"https:\/\/upload.filesun.com\/theme\/2025\/06\/23\/0101_4946_1750656854.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=562485","position":13},{"@type":"ListItem","name":"파과","image":"https:\/\/upload.filesun.com\/theme\/2025\/06\/10\/0101_1562_1749518658.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=561461","position":14},{"@type":"ListItem","name":"바이러스","image":"https:\/\/upload.filesun.com\/theme\/2025\/05\/21\/0101_3903_1747789429.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=559813","position":15},{"@type":"ListItem","name":"거룩한 밤: 데몬 헌터스","image":"https:\/\/upload.filesun.com\/theme\/2025\/06\/02\/0101_4055_1748824837.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=560844","position":16},{"@type":"ListItem","name":"퇴마록","image":"https:\/\/upload.filesun.com\/theme\/2025\/04\/30\/0101_1484_1745980747.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=558515","position":17},{"@type":"ListItem","name":"로비","image":"https:\/\/upload.filesun.com\/theme\/2025\/04\/29\/0101_8381_1745888754.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=558444","position":18},{"@type":"ListItem","name":"스트리밍","image":"https:\/\/upload.filesun.com\/theme\/2025\/06\/04\/0101_2408_1749011324.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=560823","position":19},{"@type":"ListItem","name":"콘클라베","image":"https:\/\/upload.filesun.com\/theme\/2025\/04\/22\/0101_8945_1745308020.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=557761","position":20},{"@type":"ListItem","name":"백수아파트","image":"https:\/\/upload.filesun.com\/theme\/2025\/04\/01\/0101_5790_1743469919.jpg","url":"https:\/\/www.filesun.com\/disk\/1?listmode=all&contents=554163","position":21}]
+    }
+    </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ESRP6HLSY4"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-ESRP6HLSY4');
+    gtag('config', 'G-8QXW6WZFW3');
+    </script>
+
+    <!-- Naver Analytics : S -->
+    <script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
+    <script type="text/javascript">
+    if (!wcs_add) {
+        var wcs_add = {};
+    }
+    wcs_add["wa"] = "72ae95324fe64c";
+    if (window.wcs) {
+        wcs_do();
+    }
+    </script>
+    <!-- Naver Analytics : E -->
+
+    <!--[if IE 6]>
+    <script src="/common/lib/js/DDPNG0.0.8a_min.js"></script>
+    <script type="text/javascript">
+    DD_belatedPNG.fix('.pngBg');
+    </script>
+    <![endif]-->
+
+    <!--[if lt IE 9]>
+    <link rel="stylesheet" href="https://www.filesun.com/lib/css/common/common_IE8.css" />
+    <![endif]-->
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXZ258ZP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- 알파블라인드 -->
+    <div id="alphaBlind" class="alphaBlind"></div>
+
+    <div id="wrap">
+<div id="content" >
+					<script type="text/javascript">var DISKBOARD_SELLER_FLAG = true; var DISKBOARD_HUMAN_FLAG = false; var DISKBOARD_SANCTION_FLAG = false;</script>
+<div id="diskBoard">
+    <link rel="stylesheet" type="text/css" href="https://www.filesun.com/lib/css/diskboard/article_write_multi_pop.css?v=20251121_1730" />
+<div id="diskPopupWrite">
+    <div class="diskWriteHeader">
+        <h1>filesun</h1>
+        <h2>파일썬 콘텐츠 등록</h2>
+        <span>최대 10개까지 한 번에 등록 가능</span>
+        <a style="display:none;" class="subtitle" href="https://www.filesun.com" target="_blank"><img src="https://img.filesun.com/diskboard/popupview/title_subtitle.gif" width="106" height="19" alt="파일썬" /></a>
+    </div>
+    <div class="diskWriteContent">
+	<div class="titleItemApplyLayer" id="memberSellerModItemUseS1">
+		<div class="titleLine"><strong>아이템적용</strong></div>
+		<div class="option">
+			<ul>
+				<li>
+					<span class="th">제목색상</span>
+					<input type="checkbox" class="check fieldTextColorUse" />
+					<button class="colorSet color1 fieldTextColor fieldTextColor_bf0e54"><span>color1</span></button>
+					<button class="colorSet color2 fieldTextColor fieldTextColor_ef7963"><span>color2</span></button>
+					<button class="colorSet color3 fieldTextColor fieldTextColor_009355"><span>color3</span></button>
+					<button class="colorSet color4 fieldTextColor fieldTextColor_316ac5"><span>color4</span></button>
+					<button class="colorSet color5 fieldTextColor fieldTextColor_00939a"><span>color5</span></button>
+					<button class="colorSet color6 fieldTextColor fieldTextColor_9159bc"><span>color6</span></button>
+				</li>
+				<li>
+					<span class="th">제목진하게</span>
+					<input type="checkbox" id="memberSellerModItemUseS1L1" class="check fieldTextBoldUse" value="1" />
+					<label for="memberSellerModItemUseS1L1" onclick="if(navigator.appVersion.indexOf('MSIE') != -1) { memberSellerModItemUseS1L1.click(); }"><span class="td">A→<strong>A</strong></span></label>
+				</li>
+				<li>
+					<span class="th">차감수량</span>
+										<span class="td"><strong class="red fieldCount">0</strong>개</span>
+				</li>
+				<li>
+					<span class="th">보유수량</span>
+										<span class="td"><strong class="red fieldItemRemain">0</strong>개</span>
+				</li>
+			</ul>
+		</div>
+		<div class="itemBtnGroup">
+			<a href="#" class="cobtnRou gray fieldApplyButton" onclick="return false;"><span>적용하기</span></a>
+			<a onclick="return false;" href="#" class="cobtnRou gray fieldCancelButton"><span>취소</span></a>
+		</div>
+	</div>
+	<script>
+				var memberSellerModItemUseS1Object1 = Member.Seller.ItemUseHandler.create();
+		memberSellerModItemUseS1Object1.setWrapObj('memberSellerModItemUseS1');
+	</script>        <form id="diskboardWriteF1" name="diskboardWriteF1" class="writeForm" action="" method="post" onsubmit="Diskboard.WriteForm.submitForm(this); return false;">
+            <div class="swiper_div">
+                <div class="swiper-wrapper">
+                                        <div class="swiper-slide" id="swiper-slide_1">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject1">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject1" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age1">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI1" class="diskboardWriteI1C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS1I1" class="list">
+		<ul id="CommonUploaderS1I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS1I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS1I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile1[]" id="CommonUploaderS1I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS1Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS1Object1.setSystemcode(2);
+	CommonUploaderS1Object1.setMaxFileCount(20);
+	CommonUploaderS1Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS1Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS1Object1.setUploaderBodyObj('CommonUploaderS1I1');
+	CommonUploaderS1Object1.setListWrapObj('CommonUploaderS1I2');
+	CommonUploaderS1Object1.setUploaderButtonWrapObj('CommonUploaderS1I5');
+	CommonUploaderS1Object1.setUploaderButtonObj('CommonUploaderS1I3');
+	CommonUploaderS1Object1.setSenderPrefix('CommonUploaderS1I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS1" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(1);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(1);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,1);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,1);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_2">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject2">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject2" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age2">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI2" class="diskboardWriteI2C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS2I1" class="list">
+		<ul id="CommonUploaderS2I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS2I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS2I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile2[]" id="CommonUploaderS2I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS2Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS2Object1.setSystemcode(2);
+	CommonUploaderS2Object1.setMaxFileCount(20);
+	CommonUploaderS2Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS2Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS2Object1.setUploaderBodyObj('CommonUploaderS2I1');
+	CommonUploaderS2Object1.setListWrapObj('CommonUploaderS2I2');
+	CommonUploaderS2Object1.setUploaderButtonWrapObj('CommonUploaderS2I5');
+	CommonUploaderS2Object1.setUploaderButtonObj('CommonUploaderS2I3');
+	CommonUploaderS2Object1.setSenderPrefix('CommonUploaderS2I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS2" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(2);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(2);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,2);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,2);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_3">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject3">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject3" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age3">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI3" class="diskboardWriteI3C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS3I1" class="list">
+		<ul id="CommonUploaderS3I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS3I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS3I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile3[]" id="CommonUploaderS3I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS3Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS3Object1.setSystemcode(2);
+	CommonUploaderS3Object1.setMaxFileCount(20);
+	CommonUploaderS3Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS3Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS3Object1.setUploaderBodyObj('CommonUploaderS3I1');
+	CommonUploaderS3Object1.setListWrapObj('CommonUploaderS3I2');
+	CommonUploaderS3Object1.setUploaderButtonWrapObj('CommonUploaderS3I5');
+	CommonUploaderS3Object1.setUploaderButtonObj('CommonUploaderS3I3');
+	CommonUploaderS3Object1.setSenderPrefix('CommonUploaderS3I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS3" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(3);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(3);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,3);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,3);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_4">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject4">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject4" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age4">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI4" class="diskboardWriteI4C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS4I1" class="list">
+		<ul id="CommonUploaderS4I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS4I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS4I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile4[]" id="CommonUploaderS4I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS4Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS4Object1.setSystemcode(2);
+	CommonUploaderS4Object1.setMaxFileCount(20);
+	CommonUploaderS4Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS4Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS4Object1.setUploaderBodyObj('CommonUploaderS4I1');
+	CommonUploaderS4Object1.setListWrapObj('CommonUploaderS4I2');
+	CommonUploaderS4Object1.setUploaderButtonWrapObj('CommonUploaderS4I5');
+	CommonUploaderS4Object1.setUploaderButtonObj('CommonUploaderS4I3');
+	CommonUploaderS4Object1.setSenderPrefix('CommonUploaderS4I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS4" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(4);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(4);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,4);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,4);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_5">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject5">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject5" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age5">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI5" class="diskboardWriteI5C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS5I1" class="list">
+		<ul id="CommonUploaderS5I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS5I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS5I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile5[]" id="CommonUploaderS5I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS5Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS5Object1.setSystemcode(2);
+	CommonUploaderS5Object1.setMaxFileCount(20);
+	CommonUploaderS5Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS5Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS5Object1.setUploaderBodyObj('CommonUploaderS5I1');
+	CommonUploaderS5Object1.setListWrapObj('CommonUploaderS5I2');
+	CommonUploaderS5Object1.setUploaderButtonWrapObj('CommonUploaderS5I5');
+	CommonUploaderS5Object1.setUploaderButtonObj('CommonUploaderS5I3');
+	CommonUploaderS5Object1.setSenderPrefix('CommonUploaderS5I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS5" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(5);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(5);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,5);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,5);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_6">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject6">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject6" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age6">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI6" class="diskboardWriteI6C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS6I1" class="list">
+		<ul id="CommonUploaderS6I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS6I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS6I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile6[]" id="CommonUploaderS6I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS6Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS6Object1.setSystemcode(2);
+	CommonUploaderS6Object1.setMaxFileCount(20);
+	CommonUploaderS6Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS6Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS6Object1.setUploaderBodyObj('CommonUploaderS6I1');
+	CommonUploaderS6Object1.setListWrapObj('CommonUploaderS6I2');
+	CommonUploaderS6Object1.setUploaderButtonWrapObj('CommonUploaderS6I5');
+	CommonUploaderS6Object1.setUploaderButtonObj('CommonUploaderS6I3');
+	CommonUploaderS6Object1.setSenderPrefix('CommonUploaderS6I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS6" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(6);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(6);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,6);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,6);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_7">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject7">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject7" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age7">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI7" class="diskboardWriteI7C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS7I1" class="list">
+		<ul id="CommonUploaderS7I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS7I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS7I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile7[]" id="CommonUploaderS7I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS7Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS7Object1.setSystemcode(2);
+	CommonUploaderS7Object1.setMaxFileCount(20);
+	CommonUploaderS7Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS7Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS7Object1.setUploaderBodyObj('CommonUploaderS7I1');
+	CommonUploaderS7Object1.setListWrapObj('CommonUploaderS7I2');
+	CommonUploaderS7Object1.setUploaderButtonWrapObj('CommonUploaderS7I5');
+	CommonUploaderS7Object1.setUploaderButtonObj('CommonUploaderS7I3');
+	CommonUploaderS7Object1.setSenderPrefix('CommonUploaderS7I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS7" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(7);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(7);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,7);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,7);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_8">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject8">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject8" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age8">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI8" class="diskboardWriteI8C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS8I1" class="list">
+		<ul id="CommonUploaderS8I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS8I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS8I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile8[]" id="CommonUploaderS8I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS8Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS8Object1.setSystemcode(2);
+	CommonUploaderS8Object1.setMaxFileCount(20);
+	CommonUploaderS8Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS8Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS8Object1.setUploaderBodyObj('CommonUploaderS8I1');
+	CommonUploaderS8Object1.setListWrapObj('CommonUploaderS8I2');
+	CommonUploaderS8Object1.setUploaderButtonWrapObj('CommonUploaderS8I5');
+	CommonUploaderS8Object1.setUploaderButtonObj('CommonUploaderS8I3');
+	CommonUploaderS8Object1.setSenderPrefix('CommonUploaderS8I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS8" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(8);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(8);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,8);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,8);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_9">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject9">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject9" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age9">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI9" class="diskboardWriteI9C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS9I1" class="list">
+		<ul id="CommonUploaderS9I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS9I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS9I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile9[]" id="CommonUploaderS9I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS9Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS9Object1.setSystemcode(2);
+	CommonUploaderS9Object1.setMaxFileCount(20);
+	CommonUploaderS9Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS9Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS9Object1.setUploaderBodyObj('CommonUploaderS9I1');
+	CommonUploaderS9Object1.setListWrapObj('CommonUploaderS9I2');
+	CommonUploaderS9Object1.setUploaderButtonWrapObj('CommonUploaderS9I5');
+	CommonUploaderS9Object1.setUploaderButtonObj('CommonUploaderS9I3');
+	CommonUploaderS9Object1.setSenderPrefix('CommonUploaderS9I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS9" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(9);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(9);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,9);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,9);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                            <div class="swiper-slide" id="swiper-slide_10">
+                        <div class="swiper_box">
+                            <div class="hidden">
+                                <input type="hidden" name="board" value="8" />
+                                <input type="hidden" name="n" value="0" />
+                                <input type="hidden" name="mode" value="save" />
+                                <input type="hidden" name="rurl" value="" />
+                                <input type="hidden" name="uploader_tempidx" value="" />
+                                <input type="hidden" name="uploader_thumbnail" value="" />
+                                                <input type="hidden" name="seller_subject_style[]" value="" />
+                                            </div>
+                            <legend class="blind">콘텐츠 등록폼</legend>
+
+                            <div class="subjectCate">
+                                                <select id="diskboardWriteL5" class="cateSel" name="category[]">
+                                                    <option value="1">어학</option>
+                                                    <option value="2">컴퓨터일반</option>
+                                                    <option value="3">초.중.고학습</option>
+                                                    <option value="4" selected="selected">유아/아동</option>
+                                                    <option value="5">일반</option>
+                                                </select>
+                                                <span class="subject"><label onclick="labelSelect(this);" for="fileSubject10">제목을 입력하세요. (제목 미입력 시 첨부 파일명이 자동으로 입력됩니다.)</label><input type="text" name="subject[]" onfocus="labelSelect(this);" value="" id="fileSubject10" /></span>
+                                <div class="btn_group">
+                                    <div class="postOption">
+                                                        <label>
+                                            <input type="checkbox" class="check" id="old19" value="19" name="age10">
+                                            <span class="icon19"></span>
+                                            <span class="data19">성인자료</span>
+                                        </label>
+                                    </div>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/popup_copylist', 'Copylist', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>제휴리스트</span></a>
+                                    <a href="#" onclick="window.open('https://www.filesun.com/disk/copyprotection', 'CopyProtection', 'width=617,height=513,status=no,toolbar=no,resizable=no,scrollbars=yes'); return false;" class="cobtnRouS sgray right"><span>저작권조회</span></a>
+                                </div>
+                            </div>
+                                            <div class="editorWrap" style="width: 100%; max-width: 100%;">
+                                <textarea id="diskboardWriteI10" class="diskboardWriteI10C" name="content[]"></textarea>
+                            </div>
+                                            <div class="clear"></div>
+
+                            <!-- image Uploader -->
+                            <div class="uploaderLine">
+                                <div class="uploader" style="display: block;">
+                <div class="imageUpload">
+	<div id="CommonUploaderS10I1" class="list">
+		<ul id="CommonUploaderS10I2">
+			<li style="display:none;">
+				<img src="#" width="47" height="47" />
+				<a href="#" class="btnDel" onclick="return false;">삭제</a>
+			</li>
+		</ul>
+	</div>
+	<label for="CommonUploaderS10I3" id="file-zone">
+		<div class="tipBtn">
+			<p class="tips">
+			* 최대 20개 까지 첨부 하실 수 있습니다. ( 개당 5MB 이하, 드래그&amp;드롭 가능 )
+			</p>
+
+			<div class="fileBtn" id="CommonUploaderS10I5">이미지 업로드
+				<input type="file" multiple="multiple" name="uploaderfile10[]" id="CommonUploaderS10I3" accept="image/*" />
+			</div>
+		</div>
+	</label>
+</div>
+
+<script>
+	var CommonUploaderS10Object1 = Common.Uploader.Manager.create('Pop');
+	CommonUploaderS10Object1.setSystemcode(2);
+	CommonUploaderS10Object1.setMaxFileCount(20);
+	CommonUploaderS10Object1.setFilePath('https://upload.filesun.com/');
+	CommonUploaderS10Object1.setIndexInfo(8, 0, 0, 0, 0, 0);
+	CommonUploaderS10Object1.setUploaderBodyObj('CommonUploaderS10I1');
+	CommonUploaderS10Object1.setListWrapObj('CommonUploaderS10I2');
+	CommonUploaderS10Object1.setUploaderButtonWrapObj('CommonUploaderS10I5');
+	CommonUploaderS10Object1.setUploaderButtonObj('CommonUploaderS10I3');
+	CommonUploaderS10Object1.setSenderPrefix('CommonUploaderS10I4');
+
+</script>
+                                </div>
+                                <div class="clear"></div>
+                            </div>
+                            <div class="clear"></div>
+                                            <br />
+
+                            <!-- 클라이언트 설치 안내 -->
+                            <div id="check_install_client" style="display: none; text-align: center; background: #3b3b3b;">
+                                <img src="https://img.filesun.com/common/diskboard/ren_noiedown_bnnr.png" usemap="#check_install_client"/>
+                                <map name="check_install_client">
+                                    <area shape="rect" coords="108,95,365,148" href="https://www.filesun.com/helpdesk/download" alt="수동설치">
+                                    <area shape="rect" coords="413,95,670,148" href="javascript:opener.location.replace('/helpdesk/2?mode=write');window.close();" alt="고객센터 바로가기">
+                                </map>
+                            </div>
+                <style>
+.mmsvFilebbsModArticleWrite .modWrap .modFileList ul li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
+
+<div id="mmsvFilebbsModuleS10" class="mmsvFilebbsModArticleWrite">
+    <div class="modWrap">
+        <div class="modFileList">
+            <div class="modList">
+                <ul class="modFieldFileList" style="width:760px;overflow: hidden;"></ul>
+            </div>
+                <div class="modNotice modFieldNotice">
+                    &quot;파일추가&quot; 버튼으로 업로드할 파일 또는 폴더를 선택해 주세요.
+                </div>
+        </div>
+        <div class="modButtons">
+            <label>
+                <input class="modAddFile fieldAddFile" type="button" value="파일추가" onclick="click_modAddFile(10);" />
+            </label>
+            <input class="modRemoveFile fieldRemoveFile" type="button" value="파일삭제" onclick="removeSelected(10);" />
+            <input class="modSelectAll fieldSelectAll" type="button" value="전체선택" onclick="selectAll(true,10);" />
+            <input class="modSelectNone fieldSelectNone" type="button" value="선택해제" onclick="selectAll(false,10);" />
+        </div>
+    </div>
+    <div class="modNote">
+    * 영상에 자막이 포함되어 있을 경우 제목에 "자막" 키워드를 추가해주세요. 제목 앞에 자막 아이콘이 추가됩니다.<br>
+    * 업로드가 금지된 파일은 목록에 빨간색으로 나타납니다. 업로드시 대상에서 자동 제외됨을 알립니다.
+    </div>
+</div>
+
+<script>
+    Mmsv.WebControl.prepare();
+</script>
+                            <!-- file List -->
+                                        </div>
+                        
+                        <fieldset>
+                            <div class="bottomBtnGroup">
+                                    <a href="#" class="cobtnRouB borange right" onclick="$('#diskboardWriteF1').submit();">등록하기</a>
+                            </div>
+                        </fieldset>
+                    </div><!-- //end swiper-slide -->
+                                        </div>
+            </div>
+            <div class="swiper-button-group">
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/resource/summernote/js/summernote-lite.js?v=20251121_1730"></script>
+<script src="/resource/summernote/js/lang/summernote-ko-KR.js?v=20251121_1730"></script>
+<link href="/resource/summernote/css/codemirror.min.css?v=20251121_1730" rel="stylesheet">
+<script src="/resource/summernote/js/codemirror.min.js?v=20251121_1730"></script>
+<script src="/resource/summernote/js/xml.min.js?v=20251121_1730"></script>
+<link rel="stylesheet" href="/resource/summernote/css/summernote-lite.css?v=20251121_1730">
+<style>
+    .note-placeholder {
+        font-size: 13px;
+        color: #ccc;
+    }
+    .note-btn i {
+        font-size: 13px;
+    }
+    .note-btn {
+        padding: 0px 10px;
+    }
+</style>
+
+<script>
+    // swiper
+    var thisSwiperNum = 1;
+    var swiper = new Swiper(".swiper_div", {
+        autoHeight: true,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            type: 'fraction',
+        },
+        allowTouchMove: false,
+        preventClicks: false,
+        preventClicksPropagation: false,
+        touchEventsTarget: 'container',
+        simulateTouch: false
+    });
+    swiper.on('transitionEnd',function() { // 다른 곳에서 사용하므로 삭제시 확인 바람
+        thisSwiperNum = swiper.realIndex+1;
+        // console.log('현재 슬라이드 번호:'+thisSwiperNum);
+
+    });
+    for (let i = 10; i > 0; i--) {
+        $('.diskboardWriteI'+i+'C').summernote({
+                height: 300,                 // 에디터 높이
+                focus: true,                 // 에디터 로딩후 포커스를 맞출지 여부
+                lang: 'ko-KR',               // 한글 설정
+                toolbar: [
+                    // [groupName, [list of button]],
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['style', ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+                    ['color', ['forecolor','color']],
+                    ['table', ['table']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['height', ['height']],
+                    ['insert', ['link']],
+                    ['view', ['codeview']]
+                ],
+                codemirror: { // CodeMirror 사용
+                    lineWrapping: true, // 줄바꿈 설정
+                    mode: 'htmlmixed', // HTML 모드 설정
+                    htmlMode: true,
+                    lineNumbers: true, // 코드 보기에서 라인 번호 표시
+                },
+                fontNames: ['Noto Sans KR', '돋움', '돋움체', '굴림', '굴림체', '바탕', '바탕체', '궁서', 'Arial', 'Tahoma', 'Times New Roman', 'Verdana', 'Courier New'],
+                fontSizes: ['8', '9', '10', '11', '12', '14', '16', '18', '20', '22', '24', '28', '30', '36', '50', '72'],
+                placeholder: '움직이는 이미지(GIF)를 첨부하면 게시글이 더 눈길을 끌 수 있어요!<br /><br />인기 콘텐츠나 명장면을 함께 올리면 콘텐츠 판매에 도움이 됩니다.',
+                callbacks: {
+                    onInit: function() {
+                        // 에디터의 기본 폰트 설정
+                        $('.diskboardWriteI'+i+'C').summernote('fontSize', '14');
+                            setTimeout(function() {
+                            $('.note-placeholder').css('display', 'block');
+                        }, 50);
+                        },
+
+                    // 붙여넣기로 이미지 첨부시 자체 업로드로 전환
+                    onImageUpload: function(data) {
+                        uploadBase64Image(data);
+                        return false;
+                    },
+                }
+        });
+        $('.diskboardWriteI'+i+'C').on("summernote.enter", function(we, e) {
+            $(this).summernote("pasteHTML", "<br /><br />");
+            e.preventDefault();
+        });
+    }
+
+    // Uploader
+    Diskboard.WriteForm.uploaderHandler = CommonUploaderS10Object1;
+    Diskboard.WriteForm.uploaderHandler.setWebEditorHandler(Diskboard.WriteForm.uploaderEditorHandler);
+
+    // Enter Submit
+    $('#diskboardWriteF1').keypress(function(event) {
+        if (event.keyCode == 13) {
+            $(this).submit();
+        }
+    });
+</script>
+
+
+<script>
+    // Seller Item Use
+    memberSellerModItemUseS1Object1.setUserNo('3609077');
+    memberSellerModItemUseS1Object1.setSubjectObj('fileSubject');
+    memberSellerModItemUseS1Object1.setFormObj('diskboardWriteF1');
+    memberSellerModItemUseS1Object1.setPrevStyle('');
+
+    var formData = null;
+    var iframeObj = null;
+
+    // File drag & drop upload
+    $(document).ready(function() {
+        //=====
+        // 이미지 첨부 드래그 & 드롭 업로드
+        //=====
+        var imageUpload = $('.imageUpload');
+
+        imageUpload
+            .on('dragenter', dragOverImage)   // 드래그 진입
+            .on('dragleave', dragOverImage)   // 드래그 나감
+            .on('dragover', dragOverImage)    // 드래그 종료
+            .on('dragdrop drop', dropImage)      // 드래그 놓기
+        ;
+        function dragOverImage(e) {
+            if (e.type === 'dragleave') {
+                imageUpload.removeClass('dragenter');
+            } else if (e.type === 'dragover') {
+                e.stopPropagation();
+                e.preventDefault();
+                imageUpload.addClass('dragenter');
+            } else {
+                imageUpload.addClass('dragenter');
+            }
+        }
+
+        // 드래그로 업로드
+        formData = null;
+        var handler = Diskboard.WriteForm.uploaderHandler;
+
+        // iframe 생성
+        var tempName = 'drop_upload_iframe';
+        iframeObj = createObj('iframe', tempName);
+        iframeObj.id = tempName;
+        iframeObj.name = tempName;
+        iframeObj.style.visibility = 'hidden';
+        iframeObj.style.position = 'absolute';
+        iframeObj.style.left = '-1000em';
+        document.body.appendChild(iframeObj);
+
+        // 드롭시 업로드 처리
+        function dropImage(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            $(this).removeClass('dragenter');
+
+            // IE인 경우 작동 X
+            if ((navigator.appName == 'Netscape' && navigator.userAgent.search('Trident') != -1) || (navigator.userAgent.toLowerCase().indexOf("msie") != -1)) {
+                alert('Internet Explorer에서는 드래그&드롭을 지원하지 않습니다.\n다른 브라우저(eg. 크롬, 엣지, 파이어폭스 등)를 이용해주세요');
+                return;
+            }
+
+            e.dataTransfer = e.originalEvent.dataTransfer;
+            var files = e.target.files || e.dataTransfer.files;
+
+            var indexInfo = handler.getIndexInfo();
+
+            formData = new FormData();
+            formData.set('serial', handler.getObjectSerial());
+            formData.set('system', handler.getSystemcode());
+            formData.set('index1', indexInfo['index1']);
+            formData.set('index2', indexInfo['index2']);
+            formData.set('index3', indexInfo['index3']);
+            formData.set('filter1', indexInfo['filter1']);
+            formData.set('filter2', indexInfo['filter2']);
+            formData.set('filter3', indexInfo['filter3']);
+            formData.set('tempidx', handler.generateTempIndex());
+            formData.set('divisionyear', handler.getDivisionyear());
+            formData.set('multinumber', thisSwiperNum);
+
+            for (var i in files) {
+                formData.append('uploaderfile'+thisSwiperNum+'[]', files[i]);
+            }
+
+            uploadImageFile();
+        }
+
+
+        //=====
+        // 파일 목록 드래그 & 드롭 업로드 시도시
+        //=====
+        var modFileList = $('.modFileList');
+
+        modFileList
+            .on('dragenter', dragOverFile)   // 드래그 진입
+            .on('dragleave', dragOverFile)   // 드래그 나감
+            .on('dragover', dragOverFile)    // 드래그 종료
+            .on('dragdrop drop', dropFile)      // 드래그 놓기
+        ;
+        function dragOverFile(e) {
+            e.stopPropagation();
+            e.preventDefault();
+        }
+
+        // 드롭시 경고 문구 출력
+        function dropFile(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            $(this).removeClass('dragenter');
+
+            alert('"파일추가" 버튼을 클릭하여 파일을 추가해주세요');
+            click_modAddFile(thisSwiperNum);   // 파일추가 창 띄우기
+        }
+    });
+
+    // 붙여넣기시 이미지 업로드 처리
+    function uploadBase64Image(data) {
+        var handler = Diskboard.WriteForm.uploaderHandler;
+        var indexInfo = handler.getIndexInfo();
+
+        formData = new FormData();
+        formData.set('serial', handler.getObjectSerial());
+        formData.set('system', handler.getSystemcode());
+        formData.set('index1', indexInfo['index1']);
+        formData.set('index2', indexInfo['index2']);
+        formData.set('index3', indexInfo['index3']);
+        formData.set('filter1', indexInfo['filter1']);
+        formData.set('filter2', indexInfo['filter2']);
+        formData.set('filter3', indexInfo['filter3']);
+        formData.set('tempidx', handler.generateTempIndex());
+        formData.set('divisionyear', handler.getDivisionyear());
+        formData.set('multinumber', thisSwiperNum);
+
+        formData.append('uploaderfile'+thisSwiperNum+'[]', data[0]);
+
+        // iframe 생성
+        var tempName = 'upload_iframe';
+        iframeObj = createObj('iframe', tempName);
+        iframeObj.id = tempName;
+        iframeObj.name = tempName;
+        iframeObj.style.visibility = 'hidden';
+        iframeObj.style.position = 'absolute';
+        iframeObj.style.left = '-1000em';
+        document.body.appendChild(iframeObj);
+
+        uploadImageFile();
+    }
+
+    // Upload Image file(s)
+    function uploadImageFile() {
+        $.ajax({
+            url: '/common/uploader/file_upload_multi.php',
+            data: formData,
+            type: 'POST',
+            processData: false,
+            contentType: false,
+            xhrFields: { withCredentials: true },
+            success: function (rst) {
+                iframeObj.contentDocument.write(rst);
+            },
+            error: function(xhr) {
+                console.error(xhr);
+                alert('이미지 업로드에 실패하였습니다');
+            }
+        });
+    }
+
+
+    /* 파일추가 script 시작 */
+    // 전체선택, 선택해제
+    function selectAll(value) {
+        var obj_check_box_name = $('.modList > .modFieldFileList').find('input[type="checkbox"]');
+        obj_check_box_name.each(function () {
+            $(this).prop('checked', value);
+        });
+    }
+
+    // 선택 파일 삭제 (파일삭제)
+    function removeSelected() {
+        var obj_check_box_name = $('.modList > .modFieldFileList').find('input[type="checkbox"]');
+        var mmsv_file_split_one = '';
+        var first_check_num = '';
+        obj_check_box_name.each(function () {
+            if ($(this).prop('checked') == true) {
+                var mmsv_file = $(this).siblings('input[name="mmsv_file'+clicktargetboxnumber+'[]"]').val();
+                var mmsv_file_split = mmsv_file.split('||');
+                if (mmsv_file_split[0] == '-1') {
+                    first_check_num = '-1';
+                    mmsv_file_split_one = mmsv_file_split[1];
+                    $(this).closest('label').remove();
+                } else {
+                    if (mmsv_file_split_one != '' && mmsv_file_split_one != undefined) {
+                        if (mmsv_file_split[0] == mmsv_file_split_one) {
+                            $(this).closest('label').remove();
+                        }
+                    } else if (mmsv_file_split[0] != '-1') {
+                        mmsv_file_split_one = mmsv_file_split[0];
+                        $(this).closest('label').remove();
+                    }
+                }
+            } else if (mmsv_file_split_one != '' && mmsv_file_split_one != undefined) {
+                var mmsv_file = $(this).siblings('input[name="mmsv_file'+clicktargetboxnumber+'[]"]').val();
+                var mmsv_file_split = mmsv_file.split('||');
+
+                if (mmsv_file_split[0] == mmsv_file_split_one) {
+                    if (mmsv_file_split[0] == '-1') {
+                        mmsv_file_split_one = mmsv_file_split[2];
+                        $(this).closest('label').remove();
+                    } else {
+                        if (mmsv_file_split_one != '' && mmsv_file_split_one != undefined) {
+                            if (mmsv_file_split[0] == mmsv_file_split_one && first_check_num == '-1') {
+                                $(this).closest('label').remove();
+                            }
+                        } else if (mmsv_file_split[0] != '-1') {
+                            mmsv_file_split_one = mmsv_file_split[0];
+                            $(this).closest('label').remove();
+                        }
+                    }
+                }
+
+            }
+
+        });
+    }
+
+    // 소켓 통신
+    var g_UploadList = [];
+    var socket = '';
+    var check_install_client = true;
+    var clicktargetboxnumber = 1;
+    $(document).ready(function () {
+        socket = io.connect('http://127.0.0.1:20555', {
+            transports: ['websocket'],
+            'reconnection': true,
+        });
+
+        socket.on('connect', function () {
+            console.log('연결 시도');
+        });
+        socket.on('connect_error', function (data) {
+            console.log('test_Error = ' + data);
+            if (check_install_client) {
+                $('#check_install_client').show();
+                alert('클라이언트가 설치되었는지 확인해주세요.');
+                check_install_client = false;
+                swiper.slideTo(0);
+            }
+        });
+        socket.on('even_name', function (data) {
+            console.log(data);
+        });
+        socket.on('connect', function () {
+            console.log('연결 성공');
+            $('#btnUpload').attr('disabled', true);
+        });
+        socket.on('disconnect', function (data) {
+            console.log('disable_con=' + data);
+        });
+
+        // 클라이언트 호출이 정상 적으로 되였는지 확인 - 등록하기 버튼
+        socket.on('up_start_result', function (data) {
+            websock_up_start_result(data);
+        });
+
+        // return data - 클라이언트에서 보내주는 값
+        socket.on('upload_list_result', function (data) {
+            websock_upload_list_result(data);
+            // $('#btnUpload').attr('disabled', false);
+        });
+
+        // 클라이언트 호출 및 파일 전송 시작
+        $('#btnUpload').attr('disabled', true);
+        $('#btnUpload').click(function () {
+            $('#btnUpload').attr('disabled', true);
+            socket.emit('start_up', {
+                'servicecode': '1',
+                'e_data': $('#param').val()
+            }, {
+                'servicecode': '1',
+                'e_data': $('#param_jp').val()
+            });
+        });
+
+        // 파일 삭제 버튼 클릭시
+        $('#btnDelItem').click(function () {
+            var vLeftUploadList = [];
+            var vCountDel = 0;
+            $('#upload_file_list li').each(function () {
+                if ($(this).find(':checkbox:eq(0)').is(':checked') == true) {
+                    vCountDel++;
+                } else {
+                    vLeftUploadList.push($(this).text())
+                }
+            });
+            if (vCountDel > 0) {
+                represhUploadList(vLeftUploadList);
+            }
+        });
+
+    });
+
+    // 파일 추가 버튼 클릭시 호출
+    function click_modAddFile(clicktargetbox) {
+        clicktargetboxnumber = clicktargetbox;
+        socket.emit('upload_list', {
+            'servicecode': '1'
+        });
+    }
+
+    // 클라이언트가 정상적으로 호출 되었는지 확인
+    function websock_up_start_result(v_Data) {
+        var vRecvData = JSON.parse(v_Data);
+        $('#btnUpload').attr('disabled', true);
+        if (vRecvData.result != 'ok') {
+            alert('잠시후 다시 시도하세요.');
+        }
+    }
+
+    function sort_split(a, b) {
+        var a_split = a.split('||');
+        var b_split = b.split('||');
+        return a_split[0] < b_split[0] ? - 1 : a_split[0] > b_split[0] ? 1 : 0;
+    }
+
+    // 파일 추가시 호출 및 input 적용
+    function websock_upload_list_result(v_Data) {
+        /// json format
+        // {list : [ {folder=aaaaa, files : [{file:asdf1.avi, size:13456},{file:asdf2.avi, size:11111}] },
+        //           {folder=bbbbb, files;[]},
+        //           {folder=cccc, files:[{file:cdef.avi, size:11111}] } ]
+        var vRecvData = JSON.parse(v_Data);
+        var vDecodeData = fromHex(vRecvData.result)
+        var vJsonData = JSON.parse(vDecodeData);
+        var html = '';
+
+        // 클라이언트에서 보내온 값 정리
+        var temp_array = [];
+        for (let i = 0; i < vJsonData.list.length; i++) {
+            if (vJsonData.list[i].folder != '') {   // 폴더 체크, 폴더 경로
+                temp_array.push(vJsonData.list[i].folder + '||folder||0');
+            }
+            for (let j = 0; j < vJsonData.list[i].files.length; j++) { // 파일
+                // 파일 이름이 비어있는지 확인(eg. ".mp4"), 파일 이름이 비어있으면 앱 저장 콘텐츠에서 숨김 파일 처리되어 보이지 않음
+                let _localFilePath = vJsonData.list[i].files[j].file;
+                let _localFileName = _localFilePath.split('/').pop();
+                if (_localFileName.substr(0, 1) === '.') {
+                    alert('"' + _localFileName + '" - 첨부할 파일 이름이 올바르지 않습니다\n파일 이름을 변경하여 다시 첨부해주세요');
+                    return;
+                }
+                temp_array.push(_localFilePath + '||file||' + vJsonData.list[i].files[j].size);
+            }
+        }
+        temp_array.sort(sort_split);
+
+        var html = '';
+        var String_one_path = '';   // 같은 폴더 안의 데이터인지 구분
+        var autoSubject = null;
+        for (let i = 0; i < temp_array.length; i++) {
+            // 데이터 가공 시작
+            var temp_array_split = temp_array[i].split('||');
+            var temp_array_ok = '';
+
+            if (temp_array_split[0].substr(temp_array_split[0].length - 1, 1) == '/') { // 마지막 글자가 / 이면 자르기
+                temp_array_split[0] = temp_array_split[0].substr(0, temp_array_split[0].length - 1);
+            }
+
+            // 슬래시(/)를 역슬래시(\)로 변경
+            temp_array_split[0] = temp_array_split[0].replace(/\//g, '\\');
+
+            // 파일 이름만 추출하여 제목 란에 입력 (첫 번째 파일만)
+            if (temp_array_split[1] === 'folder') {
+                let filePathTemp = temp_array_split[0].split(/\\/g);
+                autoSubject = filePathTemp.pop();
+
+            } else if (!autoSubject) {
+                let filePathTemp = temp_array_split[0].split(/\\/g);
+                let fileName = filePathTemp[filePathTemp.length - 1];
+                let fileNameTemp = fileName.split('.');
+                fileNameTemp.pop();
+                autoSubject = fileNameTemp.join('.');
+            }
+            let subjectObj = $('#fileSubject' + thisSwiperNum);
+            if (autoSubject && autoSubject.length >= 10 && !subjectObj.val()) {
+                labelSelect(subjectObj);
+                subjectObj.val(autoSubject);   // 제목 자동 입력
+            }
+
+            // 해당 텍스트가 포함되어 있으면 해당 경로 밑의 파일임
+            if (temp_array_split[0].indexOf(String_one_path) >= 0 && String_one_path != '') {
+                if (temp_array_split[1] == 'folder' && temp_array_split[2] == '0') { // 폴더이면
+                    temp_array_ok = String_one_path + '||-1||' + btoa(unescape(encodeURIComponent(temp_array_split[0])));
+                } else if (temp_array_split[1] == 'file') {
+                    temp_array_ok = String_one_path + '||' + temp_array_split[2] + '||' + btoa(unescape(encodeURIComponent(temp_array_split[0])));
+                }
+                html += '<label><li><input name="mmsv_file' + clicktargetboxnumber + '[]" type="hidden" value="' + temp_array_ok + '" /><input type="checkbox" /> ' + temp_array_split[0] + '</li></label>';
+            // 다른 폴더이므로
+            } else {
+                String_one_path = temp_array_split[0];
+                if (temp_array_split[1] == 'folder' && temp_array_split[2] == '0') { // 폴더이면
+                    // temp_array_ok = '-1||-1||' + btoa(unescape(encodeURIComponent(temp_array_split[0])));
+                    temp_array_ok = '-1||'+temp_array_split[0]+'||' + btoa(unescape(encodeURIComponent(temp_array_split[0])));
+                } else if (temp_array_split[1] == 'file') { // 파일이면
+                    temp_array_ok = '-1||' + temp_array_split[2] + '||' + btoa(unescape(encodeURIComponent(temp_array_split[0])));
+                }
+                html += '<label><li><input name="mmsv_file' + clicktargetboxnumber + '[]" type="hidden" value="' + temp_array_ok + '" /><input type="checkbox" /> ' + temp_array_split[0] + '</li></label>';
+            }
+        }
+
+        $('.modFileList >.modFieldNotice').css('display', 'none');
+        $("#mmsvFilebbsModuleS"+clicktargetboxnumber).find(".modList").find(".modFieldFileList").append(html);
+        // $(".modList > .modFieldFileList").append(html);
+    }
+
+    // websock_upload_list_result 에서 호출
+    function fromHex(h) {
+        var s = '';
+        for (var i = 0; i < h.length; i += 2) {
+            s += String.fromCharCode(parseInt(h.substr(i, 2), 16));
+        }
+        return decodeURIComponent(escape(s));
+    }
+
+    // 파일 확장자명 가져오기
+    function getFileExt(parameter) {
+        var return_val = '';
+        if (parameter != '') {
+            var point = parameter.lastIndexOf('.');
+            var type = parameter.substr(point);
+            return_val = type;
+        }
+        return return_val;
+    }
+    /* 파일추가 script 끝 */
+
+</script>
+</div>
+<div id="float"></div>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		var leftFloatObj = $('#leftFloat');
+		if ((!leftFloatObj) || (leftFloatObj.length == 0)) { return; }
+		if (leftFloatObj.hasClass('followScroll')) {
+			var initialPos = leftFloatObj.offset();
+			var temp = leftFloatObj.position();
+			var initialOffsetTop = temp.top;
+			$(window).scroll(function() {
+				var scrollTop = $(window).scrollTop();
+				if (scrollTop > (initialPos.top - 10)) {
+					var newPosTop = initialOffsetTop;
+					newPosTop += (scrollTop - initialPos.top + 10);
+					leftFloatObj.css('top', newPosTop + 'px');
+				} else {
+					var newPosTop = initialOffsetTop;
+					leftFloatObj.css('top', newPosTop + 'px');
+				}
+			});
+		}
+	});
+	$(document).ready(function() {
+		var rightObj = $('#right');
+		if ((!rightObj) || (rightObj.length == 0)) { return; }
+		if (rightObj.hasClass('followScroll')) {
+			var initialPos = rightObj.offset();
+			var temp = rightObj.position();
+			var initialOffsetTop = temp.top;
+			$(window).scroll(function() {
+				var scrollTop = $(window).scrollTop();
+				if (scrollTop > (initialPos.top - 10)) {
+					var newPosTop = initialOffsetTop;
+					newPosTop += (scrollTop - initialPos.top + 10);
+					rightObj.css('top', newPosTop + 'px');
+				} else {
+					var newPosTop = initialOffsetTop;
+					rightObj.css('top', newPosTop + 'px');
+				}
+			});
+		}
+	});
+</script>
+    </div>
+<script type="text/javascript">
+Common.NickPrinter1 = Common.NickMenuHandler.create();
+Common.NickPrinter1.addMenu({code:'', caption:'', link:'', target:'', css:'', confirm:''});
+Common.NickPrinter1.addMenu({code:'search', caption:'이전 글 보기', link:'/disk/8?category=4&sf=author&sw=[nick]', target:'_parent', css:'', confirm:''});
+</script>
+</body>
+</html>

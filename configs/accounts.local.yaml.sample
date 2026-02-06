@@ -1,0 +1,56 @@
+
+# Copy this file to: configs/accounts.local.yaml
+# Then fill your real accounts.
+# You can also save from the GUI (it writes this same structure).
+
+megafile:
+  id: ""
+  pw: ""
+
+bigfile:
+  id: ""
+  pw: ""
+
+smartfile:
+  id: ""
+  pw: ""
+
+filecity:
+  id: ""
+  pw: ""
+
+me2disk:
+  id: ""
+  pw: ""
+
+filejo:
+  id: ""
+  pw: ""
+
+sharebox:
+  id: ""
+  pw: ""
+
+filesun:
+  id: ""
+  pw: ""
+
+filecast:
+  id: ""
+  pw: ""
+
+filemong:
+  id: ""
+  pw: ""
+
+filestar:
+  id: ""
+  pw: ""
+
+ssadafile:
+  id: ""
+  pw: ""
+
+yesfile:
+  id: ""
+  pw: ""

@@ -1,0 +1,21 @@
+settings_a:
+  move_to_named_folder: false
+  split_register: false
+  bundle_register: false
+  img_all_as_snapshot: true
+  img_in_images_as_content: true
+  snapshot_view: true
+  snapshot_disabled: false
+  snap_cols: 2
+  snap_rows: 3
+  snap_count: 6
+  snap_location: in_folder
+settings_b:
+  gap_per_file: 10
+  gap_per_site: 30
+  retry_max: 2
+  retry_gap: 15
+  dup_policy: "건너뛰기"
+  auto_free_promo: true
+  auto_paid_promo: false
+favorites: []
